@@ -1,0 +1,458 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BoDu Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#faf9f9",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-tertiary-fixed-variant": "#454744",
+                    "on-primary-fixed": "#1b1c1c",
+                    "inverse-primary": "#c8c6c5",
+                    "on-surface-variant": "#444748",
+                    "surface-container-low": "#f4f3f3",
+                    "on-secondary-fixed-variant": "#574500",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2c2c2c",
+                    "tertiary-fixed": "#e3e3de",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "outline": "#747878",
+                    "on-tertiary-fixed": "#1a1c19",
+                    "tertiary-fixed-dim": "#c6c7c2",
+                    "on-tertiary-container": "#939490",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c4c7c7",
+                    "surface-container": "#efeded",
+                    "secondary": "#735c00",
+                    "secondary-container": "#fed65b",
+                    "on-secondary-container": "#745c00",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "inverse-surface": "#2f3031",
+                    "on-primary-container": "#949393",
+                    "surface": "#faf9f9",
+                    "surface-variant": "#e3e2e2",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#161816",
+                    "surface-container-high": "#e9e8e8",
+                    "on-background": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "on-surface": "#1b1c1c",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#2b2d2a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#474747",
+                    "surface-bright": "#faf9f9",
+                    "primary-fixed": "#e4e2e1",
+                    "primary": "#171818",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-dim": "#dbdad9",
+                    "secondary-fixed": "#ffe088",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-padding-desktop": "64px",
+                    "unit": "8px",
+                    "section-gap": "48px",
+                    "container-padding-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Libre Caslon Text"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "headline-md": ["Libre Caslon Text"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "title-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e3e2e2;
+            border-radius: 10px;
+        }
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -8px;
+            width: 1px;
+            background: #e3e2e2;
+        }
+        .activity-item:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="hidden md:flex flex-col h-full border-r border-surface-variant bg-surface-container-low w-72 shrink-0 z-40 fixed left-0 top-0">
+<div class="px-8 py-10 flex flex-col h-full">
+<h1 class="font-display-lg text-headline-md text-primary tracking-tight mb-12">Admin Console</h1>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Dashboard Active -->
+<a class="bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 font-semibold flex items-center gap-3 group transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md">Inventory</span>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md">Orders</span>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-surface-variant">
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-72 min-h-screen overflow-y-auto">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 w-full z-30 bg-background/95 backdrop-blur-md flex justify-between items-center px-container-padding-mobile py-4 md:px-container-padding-desktop">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="md:hidden font-display-lg text-display-lg-mobile text-primary tracking-tight">BoDu</div>
+<div class="hidden md:block font-headline-sm text-headline-sm text-primary">Overview</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center bg-surface-container rounded-full px-4 py-2 gap-2">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-40" placeholder="Search data..." type="text">
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full relative">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary-container rounded-full border-2 border-background"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden cursor-pointer hover:opacity-90 transition-opacity">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional studio portrait of a woman with a confident expression, set against a neutral, high-end minimalist background. The lighting is soft and flattering, emphasizing a clean and premium aesthetic. The colors are muted and sophisticated, aligning with a quiet luxury brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzC3Gr-hnuSW3FVvydnsEL3ub3T8kScau2SAkILUF7FoCaHntQHHdx127CizKh2wxJw5fXfOmfWY59qePRGEBczfqPo4T5gQDXAZrXRRyy-HppX-GOSDHL7XlgXX4PxobAo3dfy2WfpHY_SZXxkKDAB5z7Ez-eIUGNkUrT6XYBHagF8xf-gCnf1ih2rlh9w7Js3OQOgTawgUJwS5xzrL4f2kN442ZyUVEirbIR0Toxxh2g9eB2Qu96T-tMUEkLpxT5NnhnhIQVElk">
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="px-container-padding-mobile md:px-container-padding-desktop py-8 flex flex-col gap-section-gap">
+<!-- Metrics Grid -->
+<section>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric Card: Total Sales -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_24px_rgba(44,44,44,0.02)] border border-surface-variant/30 flex flex-col gap-4 group hover:shadow-[0_16px_32px_rgba(44,44,44,0.06)] transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL SALES</span>
+<span class="p-2 bg-secondary-container/20 text-secondary rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary mb-1">‑2,735,000.00</div>
+<div class="flex items-center gap-1 text-body-md text-emerald-600">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="">+12.4% from last month</span>
+</div>
+</div>
+</div>
+<!-- Metric Card: Active Orders -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_24px_rgba(44,44,44,0.02)] border border-surface-variant/30 flex flex-col gap-4 group hover:shadow-[0_16px_32px_rgba(44,44,44,0.06)] transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ACTIVE ORDERS</span>
+<span class="p-2 bg-primary-container text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined">local_shipping</span>
+</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-primary mb-1">142</div>
+<div class="flex items-center gap-1 text-body-md text-on-surface-variant">
+<span class="">Currently in fulfillment</span>
+</div>
+</div>
+</div>
+<!-- Metric Card: Low Stock Alerts -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_24px_rgba(44,44,44,0.02)] border border-error-container/50 flex flex-col gap-4 group hover:shadow-[0_16px_32px_rgba(44,44,44,0.06)] transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-error">LOW STOCK ALERTS</span>
+<span class="p-2 bg-error-container text-error rounded-lg">
+<span class="material-symbols-outlined">notification_important</span>
+</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-error mb-1">8 Items</div>
+<div class="flex items-center gap-1 text-body-md text-on-surface-variant">
+<span class="">Restock recommended soon</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Dashboard Layout: 2 Columns -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Recent Transactions / Orders (Bento Style) -->
+<section class="lg:col-span-2 flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Live Orders</h2>
+<p class="text-body-md text-on-surface-variant">Recent purchases from the global storefront.</p>
+</div>
+<button class="text-label-caps font-label-caps text-primary border-b border-primary pb-1 hover:opacity-70 transition-opacity">VIEW ALL</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant/30 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">PRODUCT</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">CUSTOMER</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">STATUS</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant text-right">TOTAL</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/50">
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A minimalist oak wood chair with a clean, Scandinavian design, shot in a bright, airy studio with soft shadows. The image captures the fine wood grain and high-quality craftsmanship, reflecting a premium home interior aesthetic. The background is a warm, soft white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-mubskNCRIKf212u1Aw1UW3k2Fzoi5_TzoxkMIO4tuEQqtoQr9cXHebXaWksU7TvD-1VsTmdrSOfWhtwBXkbR0Jjx98HdwxXHwF3cGtVieEnUenUl2C0ddf_VzHjPlr3ptZPIJC9E7Byu0N4HVoBpEiIiRQ2uqy4i-XAjft9Rf_5sWtxAsSLoZEYOnNGaIZzifBDqfbM-4Pu_qoK1X0O6CJrHwwquVRnoqe1EuBgqRu-zQmg6JH69e7Kz6V0YE1YRO3LrZfdfADU">
+</div>
+<span class="font-title-lg text-body-md text-primary">Nordic Lounge Chair</span>
+</div>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Elias Thorne</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container text-xs font-bold rounded-full">Processing</span>
+</td>
+<td class="px-6 py-5 text-right font-title-lg text-body-md text-primary">‑70,240.00</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A sculptural, modern floor lamp with a matte black finish and a soft, diffused light source. It stands in a minimalist corner with warm beige walls, emphasizing clean lines and high-end industrial design. The lighting is moody yet clear, highlighting texture and form." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDSI2faGVRunp-fYOxtKKUcpRv-y8tjakdrGwjt91TMIOsq_s1bH-KykGONh3C6PNcwDgv2S9ZDHfrBdRCGIvwp6gsb1KRcKEhtxv3ZlPNlSfWlG_YNu3yI4f9jErnTClQ44UDUZmG2hXdwz50UWYfGC_d375_kuJuLzjsWofHnR9l-pdycb98ZqnDgNFbaEg_PiLBU-LwropTT7GbWoxCgZL9P93W2FcGTBRpYFJIxP7JvPxMp9nQX9ct7QLkyAOxQT7JDyFkqOo">
+</div>
+<span class="font-title-lg text-body-md text-primary">Arc Floor Lamp</span>
+</div>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Sienna Miller</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-xs font-bold rounded-full">Shipped</span>
+</td>
+<td class="px-6 py-5 text-right font-title-lg text-body-md text-primary">‑25,500.00</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A collection of ceramic vases in organic, asymmetrical shapes with a textured, matte finish in earthy tones like terracotta and stone. They are arranged on a minimalist shelf against a warm neutral background, illuminated by soft natural light. The aesthetic is serene, artisanal, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmpP_JwmNaVlcdOEO4ezv36a88MSQfsq4oA2bk-s2yQ9cRglrejoTnk7RxzYpbucM73TDM_HPYD3esYeqvNDOW0r_DVFuBhHKBIZ-plG2rMyAD_3NKZEJgdBdHd34EX1AAh9Vj-s6PJ72CuFYOWpNSGKBd2os9aKGhQ4Kjf7K08BxTVfI50vfmfBCh3YTgY1wGRoMTojXZjN97nw_s7-cn8qMWgtHM_ghOWRo2MqFGH3rJWSWZJR28HcuERfJ0E2hol5fE2V37yZs">
+</div>
+<span class="font-title-lg text-body-md text-primary">Ceramic Vessel Set</span>
+</div>
+</td>
+<td class="px-6 py-5 text-body-md text-on-surface-variant">Marcus Reed</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container text-xs font-bold rounded-full">Processing</span>
+</td>
+<td class="px-6 py-5 text-right font-title-lg text-body-md text-primary">‑18,100.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Activity Feed -->
+<aside class="flex flex-col gap-6">
+<h2 class="font-headline-sm text-headline-sm text-primary">Recent Activity</h2>
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant/30 p-6 shadow-sm">
+<div class="flex flex-col gap-8"><div class="relative pl-8 activity-item transition-all duration-500">
+                    <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+                        <span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="text-body-md text-primary"><span class="font-semibold">Live Event</span>: Server ping processed successfully</div>
+                        <div class="text-xs font-label-caps text-on-surface-variant">JUST NOW</div>
+                    </div>
+                </div><div class="relative pl-8 activity-item transition-all duration-500">
+                    <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+                        <span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="text-body-md text-primary"><span class="font-semibold">Live Event</span>: Server ping processed successfully</div>
+                        <div class="text-xs font-label-caps text-on-surface-variant">JUST NOW</div>
+                    </div>
+                </div><div class="relative pl-8 activity-item transition-all duration-500">
+                    <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+                        <span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="text-body-md text-primary"><span class="font-semibold">Live Event</span>: Server ping processed successfully</div>
+                        <div class="text-xs font-label-caps text-on-surface-variant">JUST NOW</div>
+                    </div>
+                </div>
+<!-- Activity Item -->
+<div class="relative pl-8 activity-item">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-body-md text-primary"><span class="font-semibold">New Order</span> #BO-4928 by David Chen</div>
+<div class="text-xs font-label-caps text-on-surface-variant">2 MINUTES AGO</div>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-8 activity-item">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">inventory</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-body-md text-primary"><span class="font-semibold">Inventory Update</span>: Marble Tray restocked (+25)</div>
+<div class="text-xs font-label-caps text-on-surface-variant">45 MINUTES AGO</div>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-8 activity-item">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-error-container flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-[14px] text-error" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="text-body-md text-primary"><span class="font-semibold">System Alert</span>: Supabase storage limit at 85%</div>
+<div class="text-xs font-label-caps text-on-surface-variant">2 HOURS AGO</div>
+</div>
+</div>
+<!-- Activity Item -->
+
+</div>
+<button class="w-full mt-8 py-3 rounded-lg border border-surface-variant text-label-caps font-label-caps text-on-surface-variant hover:bg-surface-container transition-colors">LOAD MORE ACTIVITY</button>
+</div>
+<!-- Upsell/System Card -->
+<div class="bg-primary text-on-primary rounded-xl p-6 relative overflow-hidden group cursor-pointer">
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm mb-2">Export Reports</h3>
+<p class="text-body-md opacity-80 mb-6">Generate your Q4 performance summary in PDF or CSV format.</p>
+<button class="bg-white text-primary px-4 py-2 rounded font-label-caps text-label-caps group-hover:scale-105 transition-transform">DOWNLOAD</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">equalizer</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background/80 backdrop-blur-md border-t border-surface-variant rounded-t-xl shadow-[0_-4px_16px_rgba(44,44,44,0.05)]">
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-label-caps">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+</main>
+<script>
+        // Atmospheric Micro-interactions
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-95');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-95');
+            });
+        });
+
+        // Mock Live Activity Update Simulation
+        setInterval(() => {
+            const container = document.querySelector('.activity-item').parentElement;
+            if (Math.random() > 0.8) {
+                const newItem = document.createElement('div');
+                newItem.className = 'relative pl-8 activity-item opacity-0 -translate-y-2 transition-all duration-500';
+                newItem.innerHTML = `
+                    <div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center z-10">
+                        <span class="material-symbols-outlined text-[14px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <div class="text-body-md text-primary"><span class="font-semibold">Live Event</span>: Server ping processed successfully</div>
+                        <div class="text-xs font-label-caps text-on-surface-variant">JUST NOW</div>
+                    </div>
+                `;
+                container.prepend(newItem);
+                setTimeout(() => {
+                    newItem.classList.remove('opacity-0', '-translate-y-2');
+                }, 100);
+                if (container.children.length > 6) {
+                    container.lastElementChild.remove();
+                }
+            }
+        }, 5000);
+    </script>
+
+
+</body></html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#e9c349",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container-low": "#f4f3f3",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "surface-bright": "#faf9f9",
+                    "primary": "#171818",
+                    "outline": "#747878",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed-dim": "#c6c7c2",
+                    "tertiary-fixed": "#e3e3de",
+                    "background": "#faf9f9",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-tertiary-fixed-variant": "#454744",
+                    "secondary-container": "#fed65b",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2f3031",
+                    "on-secondary-fixed-variant": "#574500",
+                    "primary-container": "#2c2c2c",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#efeded",
+                    "surface-tint": "#5f5e5e",
+                    "surface": "#faf9f9",
+                    "on-surface": "#1b1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "error": "#ba1a1a",
+                    "secondary": "#735c00",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#1a1c19",
+                    "on-background": "#1b1c1c",
+                    "on-primary-container": "#949393",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "inverse-on-surface": "#f2f0f0",
+                    "primary-fixed": "#e4e2e1",
+                    "surface-container-high": "#e9e8e8",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#939490",
+                    "tertiary-container": "#2b2d2a",
+                    "surface-variant": "#e3e2e2",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-dim": "#dbdad9",
+                    "tertiary": "#161816",
+                    "surface-container-highest": "#e3e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "container-padding-desktop": "64px",
+                    "container-padding-mobile": "20px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Libre Caslon Text"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "title-lg": ["Manrope"],
+                    "headline-md": ["Libre Caslon Text"],
+                    "headline-sm": ["Libre Caslon Text"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pressed-effect:active { transform: scale(0.98); transition: transform 0.1s ease; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .accordion-active .accordion-content { max-height: 500px; }
+        .accordion-active .accordion-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 md:px-container-padding-desktop bg-background shadow-sm opacity-95">
+<div class="flex items-center gap-8">
+<h1 class="font-display-lg text-display-lg-mobile md:text-headline-md text-primary tracking-tight">BoDu</h1>
+<nav class="hidden md:flex gap-6">
+<a class="font-label-caps text-label-caps text-primary font-bold" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container transition-colors px-2 py-1 rounded" href="#">Collections</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container transition-colors px-2 py-1 rounded" href="#">Heritage</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container rounded-full transition-colors">search</button>
+<div class="relative">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container rounded-full transition-colors">shopping_cart</button>
+<span class="absolute top-1 right-1 bg-secondary text-[10px] text-on-secondary px-1.5 py-0.5 rounded-full font-bold">2</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Profile" data-alt="A close-up portrait of a professional man in a bright, modern studio setting. The lighting is soft and even, highlighting subtle textures. The background is a clean, minimalist off-white, maintaining a high-end, quiet luxury aesthetic consistent with the brand's sophisticated and calm atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpbv93br87aMExH4sfGF1AsPZOE1DvtKdVfIEilEROUTRMM4UT5IMWtKR_AmfP6LbYEkVRQ_MxBM9XLFcEQm6Ajiz6KDbcX2FmzJvyhDHv5rS21seJJ1YZIViNrcFnNGE99tItz0vUzNdnE8w75cufwh3W3jwcQSJaTzw9BFjg7E5W-eb0m05eai6z4zi25TbNgZ-xO-k3dg5S1iB84rOkdDFG8lPR5JNV_r1F6TexqnoHDsvr726sTcYZaYObpHTZvsqIRW9WkA0"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 max-w-[1280px] mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left: Hero Image Gallery -->
+<section class="lg:col-span-7 flex flex-col md:flex-row-reverse gap-4">
+<div class="flex-1 rounded-xl overflow-hidden bg-surface-container-low aspect-[4/5] relative group">
+<img alt="Main Product View" class="w-full h-full object-cover transition-opacity duration-500" data-alt="A stunning high-resolution shot of a handcrafted teak lounge chair with ivory linen cushions, positioned in a spacious, sun-drenched room with floor-to-ceiling windows. The lighting is warm and natural, casting soft shadows on a polished concrete floor. The aesthetic is minimalist and quiet luxury, emphasizing natural materials and high-end craftsmanship." id="mainHeroImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBATwXvefko68uxsKec2A_mOT51q7s9CTJ0Trd_WHv6LCrGJyhpS9phAq6zQefKdOXztuFYBLGamqWKRbEfjIlggCPEzhcGhjeQt7Hj_XVeL6fDERVtp9aZQNI31qqUt7SxdMG7oXCikYncfmeCDMEZRpH9fUiC2gN0f0liJ0uHKmDShGx6YpxwFXCf97ADaj7YzybAWXS5D3jq6bXnuKNCWGqF6z8MmAdAc28d30TbEzrJUZzumj8dyBjT0z9Tb8B7sYjaW327-ow"/>
+<div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+</div>
+<!-- Thumbnails -->
+<div class="flex md:flex-col gap-4 overflow-x-auto md:overflow-visible hide-scrollbar">
+<button class="w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 border-primary shrink-0 transition-all hover:opacity-80" onclick="updateHero(this)">
+<img alt="Thumbnail 1" class="w-full h-full object-cover" data-alt="Close up thumbnail of the handcrafted teak lounge chair showing grain detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk2N68SpEL2x9TUmypGNXjfgsQxHjdsUL-sDb7ZJ5RbBvH2dDG4X12a5v0LFwM2MuGJydWLGUai8-R_p8BA-5suCnTQ_lKghMElmQTig9k8CYv1CeUXSIcYWr2ZfYDNLe8BUf-Rs23s9ShxJMoYrYCkkkKv7Jkv1huP2yIaxYZBEC-8cdyiUHZUUONM6CNqBRxoSJSnEo-aoU2xMVGBdNLSZ3Eax9vfY3wMAdoomi2vSekAeXwlyk7Prizeyw83lL12_JRo_armTw"/>
+</button>
+<button class="w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 border-transparent shrink-0 transition-all hover:opacity-80" onclick="updateHero(this)">
+<img alt="Thumbnail 2" class="w-full h-full object-cover" data-alt="Side profile thumbnail of the lounge chair against a neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDui-V9VYNrKg0Ro-L8Uys1DWXucnUbzS_d8pZCSIgXW1W1NkqeMMsjXcTazWioxnwplyCeYW6-Ybwtk48RQZopg7eBkALilBguH6adVH3j_97fPw0UYXzVT2TySW2LthdYX4dXiq_RraJKWVsHdoTmXOznOS3E2TII-W0s0arDDI9Bw3YvvwcwfgZQPGMm1dXElaFO46o3SMbYHHAqQCSLrLjuHnm2pL-M0ZtIOvjvIQTcMTPoICz2iVW0XvEvjd95iqesGSdc3uY"/>
+</button>
+<button class="w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 border-transparent shrink-0 transition-all hover:opacity-80" onclick="updateHero(this)">
+<img alt="Thumbnail 3" class="w-full h-full object-cover" data-alt="Contextual lifestyle shot of the chair in a minimalist living room corner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFhGw03vW6A1mVYMFZQcPSM396dqQJCrzOg6L7BvPxIQoUTvfbQlNVZp366dGKQCb519fVkL5kFCR2-il2bDG8aXN325ig63GeBCYH7LM5pXeEe70LcGPRINYfmnY_lM3M0iHueNN2WA49sC7F3WdPasgbuRggEbiyFMoAvBDE5XAAiIhCn_zHij-TfEScdHh9HA1A0huYlRnyAOlqeh_wAs4fNRTrMtrVvbroUfz7Y5TGI5Wg5vcXVJcLI5cRhJQAs4uKcipVI0k"/>
+</button>
+<button class="w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 border-transparent shrink-0 transition-all hover:opacity-80" onclick="updateHero(this)">
+<img alt="Thumbnail 4" class="w-full h-full object-cover" data-alt="Detailed shot of the linen fabric texture and joinery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2FsB6vsC3IFz_yGWWsHDBXr35LFGPNKWKUukNEhRUXbyhpXKjlFpibfpB2eBcsa-qGofviADYrtJsPacUU1w5bpa_w0mDNKmlG8nTC1gGnR9keU2ShHeUg5QYEycDOJEVveGjW_j0F4XH_kWc3vgcvnDRYXYOIM5fgICqgvaKpp2fcqFOPzExRiL_hPR5KaQ2iw6AYYPQOBz44t_jEj0AxUgbo6LyOz4VOWuYouJbmgK0rPHlrlX8493XsFsWJ8YomsVTeFT6ZWc"/>
+</button>
+</div>
+</section>
+<!-- Right: Product Details -->
+<section class="lg:col-span-5 flex flex-col gap-6">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest block mb-2">The Heritage Collection</span>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Artisan Teak &amp; Linen Lounge</h2>
+<div class="flex items-center gap-4 mb-4">
+<p class="font-title-lg text-title-lg text-primary">₱ 42,500.00</p>
+<span class="bg-surface-container px-3 py-1 rounded-full text-[10px] font-bold text-on-surface-variant">IN STOCK</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        A definitive piece of our Heritage Collection, this lounge chair bridges the gap between mid-century silhouettes and contemporary ergonomics. Each frame is hand-carved from sustainably sourced Indonesian Teak, known for its longevity and rich, warming grain.
+                    </p>
+</div>
+<!-- Add to Basket Section -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-surface-variant">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Select Quantity</span>
+<div class="flex items-center border border-outline-variant rounded-lg overflow-hidden">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant transition-colors material-symbols-outlined text-sm" onclick="changeQty(-1)">remove</button>
+<input class="w-12 text-center border-none bg-transparent font-bold text-primary focus:ring-0" id="qtyInput" readonly="" type="text" value="1"/>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant transition-colors material-symbols-outlined text-sm" onclick="changeQty(1)">add</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps text-label-caps pressed-effect hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">shopping_bag</span>
+                            Add to Basket
+                        </button>
+<button class="w-full border border-primary text-primary py-4 rounded-lg font-label-caps text-label-caps pressed-effect hover:bg-surface-container transition-all">
+                            Save to Wishlist
+                        </button>
+</div>
+</div>
+<!-- Accordion Panels -->
+<div class="flex flex-col border-t border-surface-variant">
+<!-- Panel: Materials -->
+<div class="border-b border-surface-variant accordion-item">
+<button class="w-full py-4 flex items-center justify-between group" onclick="toggleAccordion(this)">
+<span class="font-label-caps text-label-caps text-primary">Materials</span>
+<span class="material-symbols-outlined text-primary accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="pb-4 font-body-md text-body-md text-on-surface-variant space-y-2">
+<p>• Solid Grade-A Plantation Teak</p>
+<p>• 100% Belgian Linen Upholstery</p>
+<p>• High-density resilient foam core</p>
+<p>• Hand-finished with organic wax oils</p>
+</div>
+</div>
+</div>
+<!-- Panel: Dimensions -->
+<div class="border-b border-surface-variant accordion-item">
+<button class="w-full py-4 flex items-center justify-between group" onclick="toggleAccordion(this)">
+<span class="font-label-caps text-label-caps text-primary">Dimensions</span>
+<span class="material-symbols-outlined text-primary accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="pb-4 font-body-md text-body-md text-on-surface-variant space-y-2">
+<p>• Overall: 75cm W x 85cm D x 78cm H</p>
+<p>• Seat Height: 42cm</p>
+<p>• Armrest Height: 58cm</p>
+<p>• Weight: 18kg</p>
+</div>
+</div>
+</div>
+<!-- Panel: Care Instructions -->
+<div class="border-b border-surface-variant accordion-item">
+<button class="w-full py-4 flex items-center justify-between group" onclick="toggleAccordion(this)">
+<span class="font-label-caps text-label-caps text-primary">Care Instructions</span>
+<span class="material-symbols-outlined text-primary accordion-icon transition-transform">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="pb-4 font-body-md text-body-md text-on-surface-variant space-y-2">
+<p>Avoid direct prolonged sunlight to maintain the natural teak color. Dust regularly with a soft, dry microfiber cloth. For spillages on linen, blot immediately with a damp white cloth using distilled water.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Shipping Hint -->
+<div class="flex items-start gap-3 p-4 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-primary mt-0.5">local_shipping</span>
+<div>
+<p class="font-label-caps text-label-caps text-primary">Complimentary Delivery</p>
+<p class="text-[11px] text-on-surface-variant">White-glove assembly and packaging removal included for Metro Manila orders.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Similar Products / Asymmetric Layout -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Curated for You</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Complementary pieces from the collection.</p>
+</div>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1 hover:opacity-70 transition-opacity" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Card 1 -->
+<div class="md:col-span-1 flex flex-col group cursor-pointer">
+<div class="aspect-square overflow-hidden rounded-xl bg-surface-container relative mb-4">
+<img alt="Oak Side Table" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist solid wood side table crafted from light oak, set against a warm beige plaster wall. The lighting is soft and diffused, creating a serene, high-end furniture photography style. Subtle shadows ground the piece on a textured rug." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvkY5DB4CZlTnERZ0f3EzzXz7H33T8lyYAeWSxoucgDn7N_V0THUCWZ0pmuTlVgxHUhfEkKfiqnP3E6piqTEzHXbqjsdBVmylHXMzvFs3Is2IL1a_o5-kKKlgw-IxI6QB96u_8V0EJT_q6Ilh0IWtvbUvRWEOxSYg0Iofipy_mmi-9ujGNngCi7KIs-0jKOejRkuDqeH-8W4rtpGaOHbJWIcDCq-uvdQuXMii7LUvRNfMZNY0GGWzvDToutdlosnLusC7QAMQ13yY"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+<span class="material-symbols-outlined text-primary text-sm">add</span>
+</button>
+</div>
+<h4 class="font-title-lg text-title-lg text-primary">Solid Oak Side Table</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">₱ 12,800.00</p>
+</div>
+<!-- Bento Card 2 -->
+<div class="md:col-span-2 flex flex-col group cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden rounded-xl bg-surface-container relative mb-4">
+<img alt="Hand-woven Rug" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide shot of a modern, low-profile wool area rug in a neutral charcoal tone, placed under a minimalist sofa. The scene is illuminated by gentle evening light through a window, creating a cozy and luxurious domestic atmosphere. The focus is on the rich fiber texture and high-end weave." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfJEC4vgChEpbfUa1rHgq2sDGm1TpKDPsl5nYYnM0CR5sJIND4Xitz0J6050uAJgE1qBIslrOTMZQFQsAaXgz5In7iuF9Xw4DwsmEy6jHFZaOzyHSBFl5rRetVSAWKcwk8ZlDpgfq1uNte53qSHWlIYs_51rURhsDxSDFkZHNaUt_TpRrnAjAeBHKaUP1sxCiT96Cty-tgKPRNPlVyMhZnGAk16uP9-rqJMIzPZIAGMUCedANb1mZe1F6Qx-a2Z5IMyxDrbWA9rVg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+<span class="text-white font-label-caps text-label-caps">Discover Modern Living</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-title-lg text-title-lg text-primary">Hand-woven Wool Rug</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">₱ 28,500.00</p>
+</div>
+<span class="font-label-caps text-label-caps px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full">New Arrival</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Shell Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-background/80 backdrop-blur-md border-t border-surface-variant shadow-[0_-4px_16px_rgba(44,44,44,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-[10px] mt-1">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-[10px] mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-[10px] mt-1">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+<footer class="bg-surface-container-low mt-section-gap py-16 px-container-padding-mobile md:px-container-padding-desktop border-t border-surface-variant">
+<div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<h2 class="font-display-lg text-display-lg-mobile text-primary mb-4">BoDu</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Curating tranquility and timelessness for the modern home since 2014.</p>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-4">Support</h5>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Warranty Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Furniture Care</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-4">Contact</h5>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li>studio@bodu.com</li>
+<li>+63 2 8888 0000</li>
+<li>Makati City, PH</li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-4">Newsletter</h5>
+<div class="flex gap-2">
+<input class="flex-1 bg-white border-none rounded-lg text-sm focus:ring-1 focus:ring-primary" placeholder="Email Address" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg material-symbols-outlined">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-16 pt-8 border-t border-surface-variant flex flex-col md:flex-row justify-between text-[11px] text-on-surface-variant font-label-caps">
+<p>© 2024 BODU DESIGN STUDIO. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a href="#">PRIVACY POLICY</a>
+<a href="#">TERMS OF SERVICE</a>
+</div>
+</div>
+</footer>
+<script>
+        function updateHero(thumbnail) {
+            const mainHero = document.getElementById('mainHeroImage');
+            const newSrc = thumbnail.querySelector('img').src.replace('w=200', 'w=1000');
+            
+            // Subtle fade transition
+            mainHero.style.opacity = '0';
+            setTimeout(() => {
+                mainHero.src = newSrc;
+                mainHero.onload = () => {
+                    mainHero.style.opacity = '1';
+                };
+            }, 150);
+
+            // Update thumbnail styling
+            document.querySelectorAll('section button').forEach(btn => btn.classList.replace('border-primary', 'border-transparent'));
+            thumbnail.classList.replace('border-transparent', 'border-primary');
+        }
+
+        function toggleAccordion(button) {
+            const item = button.closest('.accordion-item');
+            const isOpen = item.classList.contains('accordion-active');
+            
+            // Close all first for true accordion behavior
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('accordion-active'));
+            
+            if (!isOpen) {
+                item.classList.add('accordion-active');
+            }
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        // Initialize first accordion
+        document.querySelector('.accordion-item').classList.add('accordion-active');
+    </script>
+</body></html>

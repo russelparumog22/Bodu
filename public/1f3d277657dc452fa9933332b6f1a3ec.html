@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .shadow-soft {
+            box-shadow: 0 16px 24px rgba(44, 44, 44, 0.05);
+        }
+        .active-swatch {
+            outline: 1px solid #171818;
+            outline-offset: 4px;
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "surface": "#faf9f9",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#454744",
+                        "surface-container": "#efeded",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary-fixed": "#ffe088",
+                        "on-tertiary-container": "#939490",
+                        "inverse-primary": "#c8c6c5",
+                        "on-secondary-container": "#745c00",
+                        "tertiary-fixed": "#e3e3de",
+                        "primary-container": "#2c2c2c",
+                        "outline": "#747878",
+                        "on-surface-variant": "#444748",
+                        "primary": "#171818",
+                        "on-primary-container": "#949393",
+                        "inverse-surface": "#2f3031",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed": "#1a1c19",
+                        "tertiary": "#161816",
+                        "outline-variant": "#c4c7c7",
+                        "on-primary-fixed": "#1b1c1c",
+                        "surface-container-high": "#e9e8e8",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-surface": "#1b1c1c",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#e3e2e2",
+                        "surface-container-low": "#f4f3f3",
+                        "surface-bright": "#faf9f9",
+                        "background": "#faf9f9",
+                        "secondary-container": "#fed65b",
+                        "surface-dim": "#dbdad9",
+                        "tertiary-fixed-dim": "#c6c7c2",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e3e2e2",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#2b2d2a",
+                        "surface-tint": "#5f5e5e",
+                        "on-primary-fixed-variant": "#474747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-gap": "48px",
+                        "container-padding-mobile": "20px",
+                        "gutter": "16px",
+                        "container-padding-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "headline-sm": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "title-lg": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "display-lg-mobile": ["Libre Caslon Text"],
+                        "label-caps": ["Manrope"],
+                        "display-lg": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<header class="bg-surface sticky top-0 z-50 shadow-sm">
+<nav class="flex justify-between items-center px-container-padding-desktop w-full max-w-[1280px] mx-auto h-20">
+<div class="text-headline-md font-headline-md text-primary">BoDu</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Living</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Dining</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Bedroom</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Lighting</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#">Objects</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="transition-opacity duration-200 active:opacity-70 flex items-center">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</button>
+<button class="transition-opacity duration-200 active:opacity-70 flex items-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="max-w-[1280px] mx-auto px-container-padding-desktop py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+<!-- Hero Image Gallery -->
+<div class="md:col-span-7 flex flex-col gap-4">
+<div class="relative group overflow-hidden rounded-lg shadow-soft bg-surface-container-low aspect-[4/5]">
+<img alt="Elysian Suede Lounge Chair main view" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A luxurious Elysian Suede Lounge Chair in a deep Noir shade, positioned centrally in a minimalist, sun-drenched architectural space with high ceilings. Soft natural light highlights the rich texture of the suede material and the elegant curves of the wooden frame. The aesthetic is sophisticated and quiet luxury, using a palette of charcoal, warm beige, and soft whites. The mood is serene and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzzVfB6jTnXUJQmrTDLxNwpQcQ2E42xwocVAR2QXKBi4cw1D4dYMprmWJisMZMqGBLWewobrXUgIHCEWLm8u8oXYS4G2A16_UtmnGZzhta6iFtHJgnIp7dt11Ga4J0sIrmcoFXqkeICZdzxYEXY86BJqdQHVgDT_X4GX46uqklC7mnLu6eFpIoZkDQinKfDIAqf5Aa-6NLo2BQPtDMciViC1EXkIF-V-v1cPyPua-_VJdz-xPcrD3gwQpZFR-soByEK8EfXLWW_4g"/>
+<!-- Glassmorphism Hotspot -->
+<div class="absolute top-1/2 left-1/3 group/hotspot">
+<div class="w-8 h-8 rounded-full glass-effect flex items-center justify-center animate-pulse cursor-pointer">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="absolute top-10 left-0 bg-surface px-3 py-2 rounded-lg shadow-soft opacity-0 group-hover/hotspot:opacity-100 transition-opacity whitespace-nowrap">
+<span class="text-label-caps font-label-caps text-on-surface">Italian Suede Finish</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Detail Sand" class="w-full h-full object-cover" data-alt="Detailed close-up of the Elysian Suede Lounge Chair's Sand-colored material, showcasing the fine grain and artisanal stitching against a neutral studio background. The lighting is soft and ambient, creating a warm and tactile feel consistent with a premium furniture brand's aesthetic of quiet luxury and material focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7-xtaPqMqcb8NqT_zOwpS0vuwDAByXIFmiKJqq4_pZVb7cziURqjAJ74QlRP-BeTbnB1SLdXe1mJBU8zstkk3628YI4nWaxNE25YF3q3an1umrfHrfnw6c-6Vyeq8TcYmDVbNlxy7uF-liNgbCl2Nz55WgRLXk3v_weZkGPi7ku0KNLa35Xh9rLB3cdRpbFnK60PezsfsHfF9BC68-3eYldBO-zK_4YdkW2knY0z8Gqk-qDg_PYHJlLKY-V9o_TJGBBvOogeowzg"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Profile View" class="w-full h-full object-cover" data-alt="A side profile of a minimalist lounge chair in Stone-colored suede, set against a pristine off-white gallery wall. The composition is clean and modern, emphasizing the chair's ergonomic silhouette and high-end craftsmanship. Soft shadows ground the piece, maintaining a calm and sophisticated atmosphere characteristic of contemporary high-end interiors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ZD5NKSh4uEcM0h1liZTMiBDtIol7K8G3SK16lWjUFHdmydSMeW2O9yCC92-OL-cbtOobWIgBADFH8qFkdvtIrTDJ2wCusP66KksVbPT8W5I0cwkrg3gUP7kyq14WJohnH5H2_YK3FUbRnMOgLZd13bVok5mIU2rAMhPvbIpFR2ONQT9QBMpkTJSY_on2f5IHsUZ5i6GTa5v82UDZ6yYHVayHwgg4v88BpWTLBOr3nZHIhQrHbVtuMyyXol8DfBgCCb_Nl5O-vMY"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="Lifestyle Context" class="w-full h-full object-cover" data-alt="A lifestyle scene featuring a premium suede lounge chair in a modern living room setting with a large window and a single potted plant. The lighting is warm and golden-hour focused, creating a cozy yet professional environment that speaks to the comfort and aesthetic appeal of the furniture piece within a quiet luxury home." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMAeUCpmn3yxtohPjwQ5fW-X2dnaJ5kjlv5R-FEyT1PWKmJ8Koyk1OZnFCRZoVtzO2Zs0nLPH6LWKEjgqClrNLdnepuL6q8onTGpLtWIofRav7wiJHLTxsbUF7ZHSRTLeB6_2sVAn6yJXihp-wLh7Zh8Z4nAk9xleQ1RBLfDadJrB4ORlxlKVIHSJyFsQamhBoFn7F6LYKttSwg-5mquH8fBQK9srugQ4SfdJoL4uXvI2YXxo_TYMaDi3ax2utKG3YCEqyEkdnpH0"/>
+</div>
+</div>
+</div>
+<!-- Product Details Section -->
+<div class="md:col-span-5 flex flex-col">
+<div class="mb-8">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-2">THE HERITAGE COLLECTION</p>
+<h1 class="font-headline-md text-headline-md text-primary mb-4">Elysian Suede Lounge Chair</h1>
+<p class="font-title-lg text-title-lg text-primary">₱ 48,500</p>
+</div>
+<div class="mb-8 space-y-4">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        A masterclass in restraint and material honesty. The Elysian Lounge Chair pairs a hand-finished solid ash frame with premium Italian suede, offering a tactile embrace that matures with grace. Designed for the quiet corners of a modern sanctuary.
+                    </p>
+</div>
+<!-- Color Swatches -->
+<div class="mb-10">
+<p class="text-label-caps font-label-caps text-on-surface mb-4">COLOR: <span id="active-color-name">Sand</span></p>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-[#1A1A1A] transition-transform active:scale-95" onclick="updateColor('Noir', this)" title="Noir"></button>
+<button class="w-10 h-10 rounded-full bg-[#DBCBB1] active-swatch transition-transform active:scale-95" onclick="updateColor('Sand', this)" title="Sand"></button>
+<button class="w-10 h-10 rounded-full bg-[#A8A8A2] transition-transform active:scale-95" onclick="updateColor('Stone', this)" title="Stone"></button>
+</div>
+</div>
+<!-- Accordions -->
+<div class="border-t border-surface-container-high mb-10">
+<details class="group">
+<summary class="flex justify-between items-center py-5 cursor-pointer hover:text-primary transition-colors">
+<span class="text-label-caps font-label-caps">Materials &amp; Origin</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-6 text-body-md text-on-surface-variant space-y-2">
+<p>• Frame: Sustainable solid Ash wood, stained in matte Charcoal.</p>
+<p>• Upholstery: 100% Genuine Italian brushed suede.</p>
+<p>• Filling: High-density recycled foam with feather-down topper.</p>
+<p>• Origin: Hand-assembled in Tuscany, Italy.</p>
+</div>
+</details>
+<details class="group border-t border-surface-container-high">
+<summary class="flex justify-between items-center py-5 cursor-pointer hover:text-primary transition-colors">
+<span class="text-label-caps font-label-caps">Dimensions &amp; Care</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-6 text-body-md text-on-surface-variant">
+<p>W: 78cm | D: 85cm | H: 72cm</p>
+<p class="mt-2">Professional suede cleaning recommended. Avoid direct sunlight to maintain pigment depth.</p>
+</div>
+</details>
+</div>
+<!-- CTA -->
+<div class="flex flex-col gap-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-title-lg transition-transform active:scale-[0.98] shadow-soft hover:bg-opacity-90">
+                        Add to Basket
+                    </button>
+<button class="w-full border border-primary text-primary py-4 rounded-lg font-title-lg transition-all active:scale-[0.98] hover:bg-surface-container-low">
+                        Find in Showroom
+                    </button>
+</div>
+</div>
+</div>
+<!-- Shop the Look / Related Section -->
+<section class="mt-32">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-8">Complementary Pieces</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist solid oak side table with a clean cylindrical base, photographed in a bright, modern interior with soft-focus lighting. The style is rooted in modern warmth and quiet luxury, using a tonal palette of light woods and creamy whites to create a serene and high-end feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV12WLl89f5DQAvSZdVAGNpn5ktP4_LBiBNr2P8_r61gkDnTBuxGzVrTurcgH5ABM2Cy9RzP-r9sXgMO_ECEtDfn2fX8cXE4qWqGVgn4wQja3UiSRLlHMet4StI09H2wkKqCdTAA8e45cIB1E1hyuqxWHGG1hg53fJpFTRmkGsVurTuwrLXyZJiAzGNx3H4BNF1nL8MLQKsbBrNVzGY7AlU702xDo8p9NKhPOZzQw7Y8UYEK6at8gfaHAxK6SYygKriHBkdYnkYfM"/>
+</div>
+<h3 class="font-title-lg text-body-lg text-primary">Solstice Side Table</h3>
+<p class="font-body-md text-on-surface-variant">₱ 12,200</p>
+</div>
+<!-- Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A hand-woven textured wool rug in a soft cream and beige pattern, laying on a light hardwood floor. The scene is illuminated by diffused natural light, emphasizing the tactile quality and craftsmanship of the material. The overall aesthetic is calm, professional, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2kPSuPTc-iL0TwVDaCSm8dECT1JicGflvL5pLi4lIBnrY2_YBiMwKdSXfpqCOpNnIsoOUN-ttj5xuMTUw4hQrAMgTIMWnslOZj-7Avs8k2n1G5fEIYtI79D0FKIJWLFnIE3y_TBIwAOOrvZkD8b9c7Uc_TZ0qPQEt9zIL4_b_NCZx1kfK_ovUP64ngRo7qAPCrh1iC6QAuSlaW0Kr3cb15iVDeji8wVR7_kKkRKBOYN8FN1zNFUd2NkRLQwuRwDsNImC3Kqf_iM8"/>
+</div>
+<h3 class="font-title-lg text-body-lg text-primary">Nordic Wool Rug</h3>
+<p class="font-body-md text-on-surface-variant">₱ 28,000</p>
+</div>
+<!-- Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist architectural floor lamp with a slender charcoal metal frame and a soft white paper shade. The lighting is atmospheric and low-key, creating a warm glow in a sophisticated, minimalist living space. The design reflects a quiet luxury philosophy and modern warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpoc54tFugJp23__4c06mTPq6iJH06W2EJ4dg7i877dnaklCGDs5C74T8EAVsh52BO0HUu98Dj5GnHNwXctBIv1FQYIToyHHuQzckSSZGIbiEhExp0h9TJVWfF9a6DNQlWt3jSGkdnwh5bncse5eJ8LajIjWUi7nFlXYmAfY0wb51rmwKabmvuuZoDKhhdNIt0wtFITEN8BaEcPk0NUPJP0hPsaZJ7HEBCbZF9XNUTDfLllTXqjHOdtfsewz2TrZ4DKPpDM9dRAV4"/>
+</div>
+<h3 class="font-title-lg text-body-lg text-primary">Obscura Floor Lamp</h3>
+<p class="font-body-md text-on-surface-variant">₱ 18,900</p>
+</div>
+<!-- Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-lg overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A set of three minimalist ceramic vases in varying shades of matte beige and sand, arranged on a marble surface. The lighting is soft and directional, highlighting the smooth organic shapes and sophisticated texture of the pottery. The mood is tranquil and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzuNpcr10a9GfNQUB1qkQjjhlAZqraCaI8RCrBIlwFFmZ0JwTJtaPkc3fsYrX4p34JNrYGD62Hr1_64GagLpTJL4PULWc4fm3LTpRvuaoJTnzBuxQIW1FgEP_Icz-QKXtUEQsWyHpkp5JHI5UYFh5WvLDevYO3yPdw7wfvSGm1ambssiBSXn2ag3tmDp4ULjqQTPKGmivUZ8gQmQNCbWep3MAy0bi22AP9NnOtuvodKN-tCVh2QAjFIni8TZ5SWZj8NY5xnKcUU_c"/>
+</div>
+<h3 class="font-title-lg text-body-lg text-primary">Terra Ceramic Vases</h3>
+<p class="font-body-md text-on-surface-variant">₱ 4,500</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest flex flex-col items-center justify-center py-section-gap px-container-padding-desktop w-full mt-auto">
+<div class="w-full max-w-[1280px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-2">
+<div class="text-headline-md font-headline-md text-primary mb-6">BoDu</div>
+<p class="text-on-surface-variant font-body-md max-w-sm mb-6">
+                    Redefining the modern sanctuary through intentional design and artisanal craftsmanship. Our furniture is made to last generations, not seasons.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-opacity">public</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-opacity">camera</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70 transition-opacity">mail</span>
+</div>
+</div>
+<div>
+<h4 class="text-label-caps font-label-caps text-on-surface mb-6">Company</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Craftsmanship</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Showrooms</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-label-caps font-label-caps text-on-surface mb-6">Support</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="w-full border-t border-surface-container-high pt-8 text-center">
+<p class="text-on-surface-variant text-body-md font-body-md">© 2024 BoDu Furniture. Crafted for the Aesthetic Sanctuary.</p>
+</div>
+</footer>
+<script>
+        function updateColor(color, element) {
+            // Update color name
+            document.getElementById('active-color-name').textContent = color;
+            
+            // Update swatch active state
+            const swatches = document.querySelectorAll('.rounded-full');
+            swatches.forEach(s => s.classList.remove('active-swatch'));
+            element.classList.add('active-swatch');
+            
+            // Interaction feedback
+            console.log(`Switched to color: ${color}`);
+        }
+
+        // Simple smooth scroll effect for images
+        document.querySelectorAll('details').forEach((detail) => {
+            detail.addEventListener('toggle', () => {
+                if (detail.open) {
+                    detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BoDu | Compare Masterpieces</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#444748",
+                    "secondary-container": "#fed65b",
+                    "tertiary-fixed": "#e3e3de",
+                    "surface-container-high": "#e9e8e8",
+                    "on-secondary": "#ffffff",
+                    "primary": "#171818",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-surface": "#1b1c1c",
+                    "surface": "#faf9f9",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "background": "#faf9f9",
+                    "tertiary-container": "#2b2d2a",
+                    "on-background": "#1b1c1c",
+                    "secondary": "#735c00",
+                    "outline": "#747878",
+                    "tertiary-fixed-dim": "#c6c7c2",
+                    "inverse-surface": "#2f3031",
+                    "on-primary-container": "#949393",
+                    "on-primary-fixed": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "primary-fixed": "#e4e2e1",
+                    "surface-tint": "#5f5e5e",
+                    "primary-container": "#2c2c2c",
+                    "on-tertiary-container": "#939490",
+                    "on-secondary-container": "#745c00",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f4f3f3",
+                    "on-primary-fixed-variant": "#474747",
+                    "tertiary": "#161816",
+                    "surface-dim": "#dbdad9",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "surface-container": "#efeded",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-tertiary-fixed": "#1a1c19",
+                    "surface-dim": "#dbdad9",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "on-secondary-fixed": "#241a00",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e3e2e2",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c4c7c7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-padding-desktop": "64px",
+                    "section-gap": "48px",
+                    "gutter": "16px",
+                    "container-padding-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Libre Caslon Text"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "body-lg": ["Manrope"],
+                    "title-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-sm": ["Libre Caslon Text"],
+                    "label-caps": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #faf9f9;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 140px repeat(3, 1fr);
+        }
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 100px repeat(2, 1fr);
+            }
+            .hide-mobile-col { display: none; }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 md:px-container-padding-desktop bg-background dark:bg-on-background shadow-sm opacity-95">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ-jQarPoIu0uyJoRv2xIaRiWcm1MVH43ThSECkMBTVi-z_bABCb6vp2gYDClgLAspq903lEwVxaN-YwC2V6ll7oLe--DAt22a3h87_4P7hyDVzPF59xpBa1XZwD5c5Hac9jYO3NetN8Ops6hGFNQjR-67RgZE5H3ETb44rWVx6Mcd0yHkeZRMv02qkgKFPts2iVzVGuzdaJDDDNPcX6w_zJAUv1StlcnlwPDwo0HiErgeT6SJT0-XXj9xGBfi-VN0sD-7sVpCF8Q"/>
+</div>
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">BoDu</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-primary font-bold" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Compare</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary scale-110">shopping_cart</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-8 text-on-surface-variant opacity-70">
+<span class="font-label-caps text-label-caps">Home</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-caps text-label-caps">Living Room</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-caps text-label-caps text-primary">Compare Items</span>
+</div>
+<!-- Headline -->
+<div class="mb-12">
+<h1 class="font-headline-md text-headline-md md:text-display-lg text-primary mb-2">Curated Comparison</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Evaluate the finer details of our bespoke furniture pieces to find the perfect anchor for your sanctuary.</p>
+</div>
+<!-- Sticky Comparison Header -->
+<div class="sticky top-[72px] z-40 bg-background/95 backdrop-blur-md pt-4 pb-6 border-b border-surface-variant">
+<div class="comparison-grid gap-4 items-end">
+<div class="flex flex-col justify-end h-full">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-4">The Selection</span>
+</div>
+<!-- Product 1 -->
+<div class="flex flex-col gap-4">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden group relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist charcoal grey accent chair with clean, architectural lines and textured linen upholstery. The chair is placed in a sun-drenched, airy room with warm oak flooring and a neutral cream wall in the background. The lighting is soft and natural, emphasizing the premium craftmanship and quiet luxury aesthetic of BoDu furniture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoKMdiLHbviKbPw6eAVSrykE7-FqTYzkFkzu9wSuolmeHS7f-sNTVMjdxbdlsjb-tHiQJFbs_xoMc9Wd0LjdfSVxg4vIW4IuAZiYWO0KWQgdKrs9-CXM06Cwy0v6qaQcgbkXOfIGu_SOrvNyDCD4XYmVrRR7zXKFKOYMGLUEcBsDEkgIqjYu0DbXQGyREESNqv3EaSrBH7gY7OSItzfwndKOrmwWVS1LIjmLWUAjg3rmhb3Iu7p4d97MvvU_BWTnXaM4qWzAmDM3Q"/>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="font-title-lg text-body-lg text-primary truncate">Velvet Arch Chair</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">LIVING COLLECTION</p>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex flex-col gap-4">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden group relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated mid-century modern lounge chair featuring warm walnut wood frames and deep forest green velvet cushions. Positioned in a curated studio setting with a soft ambient glow that highlights the wood grain and rich fabric texture. The scene conveys professional reliability and high-end curation in a serene light-mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2zORFpaGAuJeMNQQhruRwLcOFrLF1uJOFvGCW5_kyXffrHSAZ8-AG1Gy-sgV6y4oAczY0hZ37z1sIg_6f8buhX4OaMfSfPSZHSz0OscOHBWshcEtxRgpohOa8-vFv_FAs2bUJ8AiiQcOTNi5eRWBhfV6b6GSpqpzWqiBZXz0u7igzfOr9Ev17spMco56NSAo7xROiRBnO9Xsp_vkprlRJBBabgL0kk2wUxRQeAjIuC8oQFP9hPmUWrdsUHsIy-YKkI6NFX34TfYQ"/>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="font-title-lg text-body-lg text-primary truncate">Walnut Oblique</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">DESIGNER SERIES</p>
+</div>
+</div>
+<!-- Product 3 (Hidden on mobile) -->
+<div class="hide-mobile-col flex flex-col gap-4">
+<div class="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden border-2 border-dashed border-outline-variant flex items-center justify-center group cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex flex-col items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="font-label-caps text-label-caps">Add Item</span>
+</div>
+</div>
+<div class="px-1 opacity-40">
+<h3 class="font-title-lg text-body-lg text-primary italic">Select Item</h3>
+<p class="font-label-caps text-label-caps">EMPTY SLOT</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparison Rows -->
+<div class="mt-8 space-y-0">
+<!-- Price Row -->
+<div class="comparison-grid gap-4 py-8 border-b border-surface-variant/30 items-center">
+<div class="font-label-caps text-label-caps text-on-surface-variant">Price</div>
+<div class="font-title-lg text-headline-sm text-primary">₱18,500</div>
+<div class="font-title-lg text-headline-sm text-primary">₱24,900</div>
+<div class="hide-mobile-col text-on-surface-variant opacity-20">—</div>
+</div>
+<!-- Dimensions Row -->
+<div class="comparison-grid gap-4 py-8 border-b border-surface-variant/30">
+<div class="font-label-caps text-label-caps text-on-surface-variant">Dimensions</div>
+<div class="font-body-md text-body-md text-on-surface">
+<p class="font-bold">H: 82cm</p>
+<p>W: 74cm</p>
+<p>D: 68cm</p>
+</div>
+<div class="font-body-md text-body-md text-on-surface">
+<p class="font-bold">H: 78cm</p>
+<p>W: 88cm</p>
+<p>D: 82cm</p>
+</div>
+<div class="hide-mobile-col text-on-surface-variant opacity-20">—</div>
+</div>
+<!-- Materials Row -->
+<div class="comparison-grid gap-4 py-8 border-b border-surface-variant/30">
+<div class="font-label-caps text-label-caps text-on-surface-variant">Materials</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-[10px] uppercase text-on-surface-variant">Matte Steel</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-[10px] uppercase text-on-surface-variant">Linen Mix</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-[10px] uppercase text-on-surface-variant">Solid Walnut</span>
+<span class="px-3 py-1 bg-surface-container rounded-full font-label-caps text-[10px] uppercase text-on-surface-variant">Italian Velvet</span>
+</div>
+<div class="hide-mobile-col text-on-surface-variant opacity-20">—</div>
+</div>
+<!-- Weight Row -->
+<div class="comparison-grid gap-4 py-8 border-b border-surface-variant/30">
+<div class="font-label-caps text-label-caps text-on-surface-variant">Weight</div>
+<div class="text-on-surface">12.5 kg</div>
+<div class="text-on-surface">18.2 kg</div>
+<div class="hide-mobile-col text-on-surface-variant opacity-20">—</div>
+</div>
+<!-- Sustainability Row -->
+<div class="comparison-grid gap-4 py-8 border-b border-surface-variant/30">
+<div class="font-label-caps text-label-caps text-on-surface-variant">Ethos</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="text-xs">Recycled Base</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs">FSC Certified Wood</span>
+</div>
+<div class="hide-mobile-col text-on-surface-variant opacity-20">—</div>
+</div>
+<!-- Actions Row -->
+<div class="comparison-grid gap-4 py-12">
+<div class="hide-mobile-col"></div>
+<div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-label-caps text-label-caps hover:bg-on-surface-variant transition-all active:scale-95 duration-200">
+                        ADD TO CART
+                    </button>
+</div>
+<div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-label-caps text-label-caps hover:bg-on-surface-variant transition-all active:scale-95 duration-200">
+                        ADD TO CART
+                    </button>
+</div>
+<div class="hide-mobile-col"></div>
+</div>
+</div>
+<!-- Design Philosophy Callout -->
+<section class="mt-section-gap grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-surface-container-low p-8 md:p-12 rounded-3xl">
+<div class="relative aspect-video rounded-2xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A serene, wide shot of a masterfully designed interior corner featuring soft directional lighting and a single designer lamp. The room is decorated in monochromatic tones of beige and charcoal, with clean floor-to-ceiling lines that evoke a sense of professional reliability and calm luxury. The image is crisp, modern, and captures the essence of refined living." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYWkxvT0ov18bcqVaY2Z26afegMb40ReL3zo90DAcf4cmskKTuFgwaLiuuR3b4i7MlUdMd3QK2J7w-l-sTh3rl5m8I1q2q_N17REqSfGpKYLz3jxNsU3L434DWanFxk5BR8xaGq0XqnbfLn4XlcgRLx94vElhDtpmXJKuRB34Mq7c6HUM_ZG7fXmfurLYW5k208pSbiJZIzeMAtMss-9_u5QqaIQfrF6e4aoMvf2gk8EmCmw7ygNR6G0pQH9r9lTSvFbPY13Pvxlg"/>
+<div class="absolute inset-0 bg-primary/10"></div>
+</div>
+<div class="flex flex-col gap-6">
+<h2 class="font-headline-sm text-headline-sm text-primary italic">The Quiet Luxury Standard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    At BoDu, we believe that objects should not scream for attention. Every dimension and material choice is curated to ensure that your furniture feels as substantial as it looks. Comparison is the first step toward a lifelong investment in your environment.
+                </p>
+<div class="flex gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Guarantee</span>
+<span class="font-title-lg text-body-lg">10-Year Frame</span>
+</div>
+<div class="w-px h-10 bg-surface-variant"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-[0.2em] uppercase">Delivery</span>
+<span class="font-title-lg text-body-lg">White Glove</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t border-surface-variant/30 bg-background/80 backdrop-blur-md shadow-[0_-4px_16px_rgba(44,44,44,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-[10px] mt-1">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-[10px] mt-1">Saved</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold scale-110">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-[10px] mt-1">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for add to cart buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.innerText.includes('CART')) {
+                    const originalText = this.innerText;
+                    this.innerText = 'ADDED';
+                    this.classList.add('bg-secondary', 'text-on-secondary');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('bg-secondary', 'text-on-secondary');
+                    }, 2000);
+                }
+            });
+        });
+
+        // Sticky header opacity scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.style.opacity = '1';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.opacity = '0.95';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#e9c349",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container-low": "#f4f3f3",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "surface-bright": "#faf9f9",
+                    "primary": "#171818",
+                    "outline": "#747878",
+                    "on-surface-variant": "#444748",
+                    "tertiary-fixed-dim": "#c6c7c2",
+                    "tertiary-fixed": "#e3e3de",
+                    "background": "#faf9f9",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-tertiary-fixed-variant": "#454744",
+                    "secondary-container": "#fed65b",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2f3031",
+                    "on-secondary-fixed-variant": "#574500",
+                    "primary-container": "#2c2c2c",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#efeded",
+                    "surface-tint": "#5f5e5e",
+                    "surface": "#faf9f9",
+                    "on-surface": "#1b1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "error": "#ba1a1a",
+                    "secondary": "#735c00",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#1a1c19",
+                    "on-background": "#1b1c1c",
+                    "on-primary-container": "#949393",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "inverse-on-surface": "#f2f0f0",
+                    "primary-fixed": "#e4e2e1",
+                    "surface-container-high": "#e9e8e8",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary-container": "#939490",
+                    "tertiary-container": "#2b2d2a",
+                    "surface-variant": "#e3e2e2",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-dim": "#dbdad9",
+                    "tertiary": "#161816",
+                    "surface-container-highest": "#e3e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "16px",
+                    "container-padding-desktop": "64px",
+                    "container-padding-mobile": "20px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Libre Caslon Text"],
+                    "body-md": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "title-lg": ["Manrope"],
+                    "headline-md": ["Libre Caslon Text"],
+                    "headline-sm": ["Libre Caslon Text"],
+                    "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #faf9f9; scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e3e2e2; border-radius: 10px; }
+        .glass-effect { backdrop-filter: blur(12px); background: rgba(250, 249, 249, 0.85); }
+        .image-reveal:hover .second-angle { opacity: 1; }
+        .second-angle { opacity: 0; transition: opacity 0.6s ease; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 md:px-container-padding-desktop bg-background shadow-sm opacity-95">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a woman with a serene expression, set against a soft-focus studio background. The lighting is warm and natural, highlighting delicate textures. The overall aesthetic is clean, high-end, and minimalist, matching a luxury brand identity with muted tones and a sense of calm sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2AJ8tp2nxVzEJgQ-hDK4mBr2xasy913KaPppIhu76oQfD_obS3K2St31buNr2sEovn_6nZkLSPLLJoxI1dUO5FzLOBR6rFvNNR2qdQOvmsq3YcepeJmfd4GNkJOBGJWXWbCIX0cTTy7JNc008N97-7wodZ1yap1sj8mV9vo6fWS-qaKEoo2kwOkxkKJ0AGWvn2bZcfU4lWNRRFddXDN2cT3HnJbhFMJUqXgG34cUWlD0Ks4OCjRswQGjpW0SJggdBFfO7c_dnjOs"/>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">BoDu</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-primary font-bold" href="#">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Curations</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="pt-32 pb-24 px-container-padding-mobile md:px-container-padding-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row gap-12">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="sticky top-32 space-y-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-label-caps font-label-caps text-on-surface-variant mb-8">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="text-primary font-bold" href="#">Living Room</a>
+</nav>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6">Refine by</h2>
+<!-- Category -->
+<section>
+<h3 class="font-label-caps text-label-caps text-primary mb-4">Category</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Seating (12)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Tables (8)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Storage (5)</span>
+</label>
+</div>
+</section>
+<!-- Material -->
+<section>
+<h3 class="font-label-caps text-label-caps text-primary mb-4">Material</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-primary text-on-primary text-label-caps font-label-caps">Oak</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant text-label-caps font-label-caps hover:bg-outline-variant transition-colors">Walnut</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant text-label-caps font-label-caps hover:bg-outline-variant transition-colors">Linen</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-variant text-on-surface-variant text-label-caps font-label-caps hover:bg-outline-variant transition-colors">Velvet</button>
+</div>
+</section>
+<!-- Price Range -->
+<section>
+<h3 class="font-label-caps text-label-caps text-primary mb-4">Price Range</h3>
+<input class="w-full accent-primary h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer" type="range"/>
+<div class="flex justify-between mt-2 font-label-caps text-[10px] text-on-surface-variant">
+<span>₱15,000</span>
+<span>₱250,000+</span>
+</div>
+</section>
+<!-- Availability -->
+<section>
+<h3 class="font-label-caps text-label-caps text-primary mb-4">Availability</h3>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+<span class="ms-3 text-body-md text-on-surface-variant">In Stock Only</span>
+</label>
+</section>
+</div>
+</aside>
+<!-- Product Grid -->
+<section class="flex-1">
+<div class="flex justify-between items-end mb-8 border-b border-surface-variant pb-4">
+<p class="text-body-md text-on-surface-variant">Showing 24 of 86 pieces</p>
+<div class="flex items-center gap-2 cursor-pointer group">
+<span class="font-label-caps text-label-caps">Sort by: Relevance</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-y-0.5 transition-transform">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Nordic Lounge Chair" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A side view of a minimalist Nordic lounge chair made of light oak wood and cream-colored linen fabric. The chair is positioned in a sun-drenched, airy room with high ceilings and polished concrete floors. The lighting is ethereal and soft, emphasizing the clean lines and natural textures. The overall mood is peaceful and luxurious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEksZ1DsBUGUOlG5gxV9xaKcAbhd7_ZC3RXKmhes6_RLqSHyNG-8zxCebSd6tdB2XhWeyoZKw0RvCdtr3T1-59L89nLBScEeVVYg2lRkzduCDW8Z-gjlSVl0EtPpz7W0q82ijjPNNifIyGozhcq3BnK86-kUjilEO1tWFA9i2to-V4WNdvoKClWswhdsBjXisTHYg9xwre4Olw6bOIF3CCNuPn20baaJGX2HqvXzkhyrh6LX013Z7YYDArtr0OMMoBidbrGjro1hU"/>
+<img alt="Nordic Lounge Chair Angle 2" class="absolute inset-0 w-full h-full object-cover second-angle" data-alt="A close-up detailed shot of the wood joinery and fabric texture of a high-end designer lounge chair. The focus is on the craftsmanship of the light oak frame. Warm, directional sunlight creates soft shadows and highlights the weave of the neutral linen upholstery. The aesthetic is contemporary, artisanal, and quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALPfdxRDCPFfeDy0O3FLm2R8kq_uBOslKDXJFeznYJN2NZB5egYmYPU6mVFmWE57YUD28k4YTusrzHccHBaokoHMWL4J-IKOJNByQ1GRdsd3fPU8-gfNMJOsMYq7W2Z5BdXskZ50V4pMf-1qhiF8fLhLzzeIeERlnjSUQ9z_uwyoQklw4vkjLBJr1lGRcp0IM13dpFrU7y3QWX_D9ZXFE_PJ-au3lxBI_xy1UYsI3tdx-s_4TocQNReSoaTNLqeytN_ogwzRlBH80"/>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Elowen Lounge Chair</h3>
+<p class="text-label-caps text-on-surface-variant">White Oak • Linen</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱42,500</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Sleek Modern Table" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An elegant, low-profile coffee table made of dark walnut wood with a matte finish. It is styled with a single ceramic vase and a few art books in a spacious, minimalist living room. The lighting is diffused and moody, creating a sophisticated atmosphere. The color palette is dominated by rich browns and warm grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD19TxW1PuHxXyvKiXxqNaHI7b9GcmT7n4IAssn3fSclOj_X1RtTao2smd6dhpVyDNNccttZBaGQe_4GHhl0GuoXFIXQXbAP2o35gGFV-Odbet0_N8KEiY7iayU3b7zq_yl5Pn-mLjcNoCUXwMa0KFHrFWTwEydPYEuS4cHngImsBU7pWD4LxWNN6V_6gHP0bY9LUyice4Dh3qdimJ-US-dPW2MIcZyVmdU5l7RrvH8NMp_TqB8vBPVPS4KLJi3fvK-_m722G7nlQ4"/>
+<img alt="Table Detail" class="absolute inset-0 w-full h-full object-cover second-angle" data-alt="A top-down perspective of a minimalist walnut coffee table, showcasing the natural grain of the wood. A soft shadow from a nearby window stretches across the surface. The scene is calm and curated, reflecting a high-end interior design style that emphasizes material quality and quiet elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa7_tYruStDV5tz83PkMF1ZSkUQPyA1wZG2rAHxkRFuEcnJFrIh7kJyyDNI2MPNQziojAJZQA4VuQAYBB2Q51L5OFE1Re1QuggXgxMGpRRt4-qm8G9C9V2BsZTFj_nMBJmd25dGkmadC5zSv7VQZhRhcVFlkLDf9f1YPOhE9wGL9UKsRD8aLySwn6drpXqsWkYqGus0df6ItTWGuFEQUATNws601SDcJbkcPdDsRDK46me8x7FE0DsH-U-4a04uVsmqJ-9tKJZ3oM"/>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Miro Coffee Table</h3>
+<p class="text-label-caps text-on-surface-variant">Walnut • Matte Finish</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱28,900</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Luxe Sofa" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A grand, deep-seated sectional sofa upholstered in a rich charcoal velvet. The sofa is the centerpiece of a luxury loft with floor-to-ceiling windows. Twilight lighting casts a soft, cool glow over the scene, while warm indoor lamps provide contrast. The aesthetic is opulent yet restrained, focusing on texture and scale." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqs6I7W5nvb6UyqFdI6inJrVAEIEmDa1Ye-AgMcGTGcoThMUQsiuOiqYlq1RqwwKPrSPoGV3Nhvz-n85hFHZkgPLuI04Cvwf7VAQ-adnwZPful6nMmm3DpOTTrB8LiiKSxRvxn39DhCzAsjKrkZaPJRsWgF7i_2cn3Ho4-adOrFWntp4LysCTMpUpE7XdnzgKFa8f4bOjqlGC8j6BTsg6_2lMgiGQ2NtI3oUiaioskxFvZ5v-_LLtTp0UEjhX6-2UD6iM3_Un1lUY"/>
+<img alt="Sofa Detail" class="absolute inset-0 w-full h-full object-cover second-angle" data-alt="A close-up shot of luxurious velvet upholstery in a deep charcoal grey. The fabric catches the light, showing a subtle sheen and soft texture. A plush cashmere throw is draped elegantly over the corner. The image evokes comfort, high-end quality, and a warm, inviting domestic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvlMW4NMnINbMxqIkMiGYz1O_09TLgcZpQEZFtNXUeCs3UjRtN0w3tVdFn6U5Sfte99hgHI50q8blK7-sIwrigC7iGE-TJ1jx9oaNZJegN4VWgLuktPWKFgQqE5-n7NMWRq1dSUWVTPpCQrdnc0EsUTJdLqZoWzNvHrCGEa76NAhFgnQBqWEqdFpHS-H9BnOiDJvXEKXNRAB4sXbd0L5Auiy08dqRQsBIoeVCsLO8Z_lWS3ZCCnZ9GFy89EDHvshjU_MzmegZjHUY"/>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Aura Sectional</h3>
+<p class="text-label-caps text-on-surface-variant">Charcoal Velvet</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱185,000</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Minimal Bed" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist platform bed frame made of solid ash wood, styled with crisp white organic cotton linens. The bedroom is bathed in morning light, creating a fresh and serene environment. The design is functional and understated, following a japandi aesthetic of simplicity and warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC82xATUdhtoDMT8JWj4PsUVR_AK-Vjt5soi4a8xY5MxoLFUy-0tzLbtkrNIny2nVsuNOggPRq1501ThdN3ENuFZfK8dFhrKvpJIbx397tLLVC0LwGrenNzIX-ZdUVl_TuH8u-DfzD5IShXKsha-e9ccjfQzuj98eq5LEIZm6DEfrKTrvW5JP5mu5kAqnBdMPzkqb6b4ny4lihaD6nzsuSCPavcADHdy6jEcqYuqWNqE8BVmEzfU8-1mggN8NmPDBksXSUPXwwEfr4"/>
+<div class="absolute inset-0 w-full h-full bg-primary/5 second-angle"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Kanso Platform Bed</h3>
+<p class="text-label-caps text-on-surface-variant">Solid Ash • King</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱72,000</p>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Dining Chair" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A set of sculptured dining chairs with curved backs, crafted from dark-stained oak. They are arranged around a large circular dining table in a modern dining room with a statement light fixture above. The lighting is elegant and focused, highlighting the graceful silhouettes of the furniture. The mood is sophisticated and ready for entertaining." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsIcwe35GT7IRu5zz1YD13NyJEXzol5etT5-8yXrCKP8bQ3-yDf1evu-IcNsewLJl7wMUsogTk38w_1ABzh8TmjKjgTOIXinbIohcyZ5tNpKL6EXX5YWPo55cpcHYGixQoNRpdN1p7c3PB-0e9DuuP2E5fKaZcZEksdyUPudWsza938v4U1goO87sg4ZOshAgqfejnUKOU2o1kWjpf3_ybt9bJua64foOrzIELztTleBYZdNkOvxDK5pla35WNywoULzv4Njotk2w"/>
+<div class="absolute inset-0 w-full h-full bg-secondary/5 second-angle"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Cove Dining Chair</h3>
+<p class="text-label-caps text-on-surface-variant">Dark Oak • Leather</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱18,500</p>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4 image-reveal">
+<img alt="Bookshelf" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A tall, minimalist bookshelf made of thin black steel frames and light wood shelves. It is filled with a curated selection of art books, small sculptures, and a single trailing plant. The background is a clean white wall, emphasizing the architectural grid of the unit. The lighting is bright and even, reflecting a modern, organized aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5tnAp7EMrhR1tqTd0ofkimGa0E0nCAWU0ifZ2GPjBzlvkhLr30CM6elsirqUtkMYaMWl9TUhGqNaNEXySJDGuBr5XtThtnlwtO0MTxcfoknxQzDh0vEDx2Wbv04OEEbpnq581QG7GsZqaVbQLy_t3XduqSHT6yIMsQbjsFumtEasE3vDQR9UGcckW5Juubt4d6_maI4DoKR6yqTFdPkT0Mjuha1BsWTKxjLQa-pkpv5VAgOP1UYyGApV_9P3rWsTYUvvu7CUJjLE"/>
+<div class="absolute inset-0 w-full h-full bg-on-surface/5 second-angle"></div>
+<button class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-6 py-2 rounded-full font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">Quick View</button>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary mb-1">Grid Wall Unit</h3>
+<p class="text-label-caps text-on-surface-variant">Steel • Birch</p>
+</div>
+<p class="font-body-lg text-body-lg text-primary">₱34,200</p>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-surface-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">3</button>
+<span class="w-10 h-10 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">8</button>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-surface-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t border-surface-variant bg-background/80 backdrop-blur-md shadow-[0_-4px_16px_rgba(44,44,44,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-caps uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-label-caps uppercase mt-1">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-label-caps uppercase mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-label-caps uppercase mt-1">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-caps uppercase mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.1s ease';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Sticky Header Transparency Logic
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.style.paddingTop = '12px';
+                header.style.paddingBottom = '12px';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.paddingTop = '16px';
+                header.style.paddingBottom = '16px';
+            }
+        });
+    </script>
+</body></html>

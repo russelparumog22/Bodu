@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BoDu | Quiet Luxury Interior Curation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#e9c349",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container-low": "#f4f3f3",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "surface-bright": "#faf9f9",
+                        "primary": "#171818",
+                        "outline": "#747878",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c6c7c2",
+                        "tertiary-fixed": "#e3e3de",
+                        "background": "#faf9f9",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-fixed-variant": "#454744",
+                        "secondary-container": "#fed65b",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f3031",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-container": "#2c2c2c",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#efeded",
+                        "surface-tint": "#5f5e5e",
+                        "surface": "#faf9f9",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "error": "#ba1a1a",
+                        "secondary": "#735c00",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c19",
+                        "on-background": "#1b1c1c",
+                        "on-primary-container": "#949393",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "inverse-on-surface": "#f2f0f0",
+                        "primary-fixed": "#e4e2e1",
+                        "surface-container-high": "#e9e8e8",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-container": "#939490",
+                        "tertiary-container": "#2b2d2a",
+                        "surface-variant": "#e3e2e2",
+                        "on-primary-fixed": "#1b1c1c",
+                        "surface-dim": "#dbdad9",
+                        "tertiary": "#161816",
+                        "surface-container-highest": "#e3e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "container-padding-desktop": "64px",
+                        "container-padding-mobile": "20px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Libre Caslon Text"],
+                        "body-md": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "display-lg-mobile": ["Libre Caslon Text"],
+                        "title-lg": ["Manrope"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "headline-sm": ["Libre Caslon Text"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .mega-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .group:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .quiet-luxury-shadow {
+            box-shadow: 0 16px 24px rgba(44, 44, 44, 0.05);
+        }
+        .squishy-active:active {
+            transform: scale(0.98);
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-desktop py-4 bg-background shadow-sm opacity-95 transition-all duration-300" id="main-nav">
+<!-- Left: Navigation Links -->
+<div class="hidden md:flex items-center space-x-8">
+<div class="relative group">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                    Living <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<!-- Mega Menu Mockup -->
+<div class="mega-menu absolute top-full left-0 mt-4 w-[600px] bg-background quiet-luxury-shadow rounded-xl p-8 grid grid-cols-3 gap-8">
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-4 border-b border-surface-variant pb-2">Seating</h4>
+<ul class="space-y-2 font-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Sofas</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Armchairs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ottomans</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-4 border-b border-surface-variant pb-2">Tables</h4>
+<ul class="space-y-2 font-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Coffee Tables</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Side Tables</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Consoles</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<img class="rounded-lg w-full h-32 object-cover mb-2" data-alt="A high-end minimalist living room scene showcasing a soft velvet sofa in a warm beige tone, positioned against a large window with sheer white curtains. The lighting is soft and natural, emphasizing the organic textures and clean lines of the quiet luxury aesthetic. The overall mood is one of sophisticated serenity and curated comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQxZJnlygcEb5WYBQ_GCnDt1tzXtDtabdzayTUiid3uZRCqrgidsSHOd3bRKur09G41EfIXs_sIOXxzxUiQlfoW81IBDUyGS6--o7gtFVe39VA1-e8Lm2fej3igtLZfmWFSwMJQ7U8B8YRYEsclE8Y7en17WesLTjjGY4OOth-Nx80Nm0BrYZz_iAQ7wJ6IYClAbsCX7etVCzRd4xtkPPb69JL5qPJNlX-iEdk-VnJjKOk2Suc9egKe0DPtsNompv1CvdaiZkkrYA"/>
+<p class="text-xs font-label-caps text-on-surface-variant">Winter 2024 Collection</p>
+</div>
+</div>
+</div>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Dining</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Bedroom</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Lighting</a>
+</div>
+<!-- Center: Brand Logo -->
+<div class="absolute left-1/2 -translate-x-1/2">
+<a class="font-display-lg text-display-lg text-primary tracking-tight" href="#">BoDu</a>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="search">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="favorite">favorite</button>
+<div class="relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="shopping_bag">shopping_bag</button>
+<span class="absolute -top-1 -right-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">2</span>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative h-[870px] overflow-hidden px-container-padding-desktop">
+<div class="relative w-full h-full rounded-2xl overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" data-alt="An expansive and impeccably designed modern living space featuring a curated selection of sculptural furniture pieces. A low-profile charcoal grey lounge chair sits atop a thick, hand-woven cream wool rug. The background consists of floor-to-ceiling windows overlooking a misty, serene landscape, with soft morning light filling the room. The aesthetic is purely quiet luxury, emphasizing materiality and intentional space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChyq7hRhndvVILf1hXhRKNTdXnqHfHD-7ob7XxwaKgPiBKd1mcBbBkiRX1dSfrqN8E8rzkMPg8e90I2X1uCluTzjOc4w2ZSrez3Ji3KinnN0kj3DXt73NyxdnNX3a7Tkh9T2udODKHa1XEZifLdAFJMicEt-1yHGc56PWoNzigT4PLKNs7xE2jBxrBB8oRj7dBf4U8QLzMFTAMRXPyzPKcUFVIFAfSTI35qgYc1oMvG3NB7V9BpKTV5gW8ON7_cbY5bK6KDD0v9Qs"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent flex flex-col justify-center px-16">
+<span class="font-label-caps text-label-caps text-white/80 mb-4 tracking-widest">ESTABLISHED IN CRAFTSMANSHIP</span>
+<h1 class="font-display-lg text-[64px] leading-tight text-white max-w-2xl mb-8">The Art of Intentional Living</h1>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/90 transition-all squishy-active">EXPLORE COLLECTION</button>
+<button class="border border-white text-white px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-white hover:text-primary transition-all backdrop-blur-sm">OUR PHILOSOPHY</button>
+</div>
+</div>
+</div>
+</section>
+<!-- New Arrivals: Bento Grid Layout -->
+<section class="mt-section-gap px-container-padding-desktop max-w-[1440px] mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">New Arrivals</h2>
+<p class="font-body-lg text-on-surface-variant max-w-lg">A curated selection of our most recent acquisitions, focusing on sculptural forms and honest materials.</p>
+</div>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1 hover:text-outline transition-colors" href="#">VIEW ALL PIECES</a>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Large Feature Card -->
+<div class="col-span-8 group cursor-pointer">
+<div class="relative aspect-[16/9] overflow-hidden rounded-xl bg-surface-container mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sculptural, dark-stained oak dining table with a unique three-pillar base design. The table is set in a sun-drenched, minimalist dining room with white plaster walls and a single ceramic vase as a centerpiece. The lighting is high-key and airy, creating a warm and sophisticated atmosphere that highlights the natural wood grain and high-end craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AvVAaq8e7UZn9j5uEitAJjW_U9U4gnH9Gx_1dOBHHWo68LleU5oVaRX4rPutyawFt2n7oofVhuz5C6k9IKAPkWiWnDpFdEJ3s54lWYWQy-d4_YI9AEvVN2y8VGuPI9-StehqPg9uIrEgwIwZS2Y3NG-YNeRDqhN8LRhSljarslQWKQobS4wl7GdbXqILuZG0pbU1kb8Slpuw3P4XJ961s739sJ_XVDs3ElbIXhSFAwgtB0E37STHaqwgjaV0vyP0jwmRrjdLqeY"/>
+<div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-12 h-12 rounded-full bg-background/90 flex items-center justify-center quiet-luxury-shadow">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary">Sculptural Oak Dining Table</h3>
+<p class="font-body-md text-on-surface-variant">Signature Series</p>
+</div>
+<span class="font-body-lg text-primary">$3,850</span>
+</div>
+</div>
+<!-- Vertical Cards -->
+<div class="col-span-4 flex flex-col gap-8">
+<div class="group cursor-pointer">
+<div class="relative aspect-square overflow-hidden rounded-xl bg-surface-container mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern minimalist floor lamp with a slender matte black stem and a wide, disc-shaped shade. It stands next to a contemporary armchair in a softly lit corner. The lighting design creates a warm, ambient glow that enhances the peaceful and luxurious mood of the digital setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAts5ThSYcHgenlQvgwa-Ex69t0yySpvlcUd_KdyRrrB5xaF3snvyT-qWw9q5Lp8Z8iY2XTQc1lsqoql5xXAq9dZu7WwRbCxTQKPckh2pPT-4ZBYblJwAm_EV3YYl8gaYGZ1noYudeYEdimmC3yOT6hwpdNKsqk-00ntAIkG2kci5EGGRRrrewNvu08SVuPcWXLwLLS8dCSakt-ACtV7RiYRh5AUEkayLkcvWJ5gsNkAa7wj3xPswJ2sZb1gjqLIYPBThJY9g8YxIo"/>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary">Orbital Floor Lamp</h3>
+<p class="font-body-md text-on-surface-variant">$820</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-square overflow-hidden rounded-xl bg-surface-container mb-4">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A collection of handmade ceramic vessels in varying shades of charcoal, slate, and off-white. The textures are matte and slightly textured, arranged artfully on a floating shelf against a neutral background. The lighting is dramatic but soft, casting long, gentle shadows that emphasize the craftsmanship and premium feel of the decor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa3hw1Z3Q7ZbKknVCB0oPysnYcnarjFlXikQ4LhtphsJNexwQ1cBZIxLxcpRLBunLoBok_1jBzarL72zJ2zltdeR_RRzuR10RGNEdD7gOg1rsPpBR754rs7zoKdNl5TdTWXfY2qhd63kNzP1JA5gQ-8xlOTM2BSKe-Hq9xVf8itxw9luvihnzH8blTjzz-sJFbx-BsXP-i-7XNLnWpYhmXi-RPv6qQJcESrsDqxtI3-jGfsSr4UuYg7uV4aiz8m2jxr2y8xD4gTVQ"/>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary">Tidal Ceramic Vessel Set</h3>
+<p class="font-body-md text-on-surface-variant">$340</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story Section -->
+<section class="mt-section-gap py-section-gap bg-surface-container-low overflow-hidden">
+<div class="px-container-padding-desktop max-w-[1440px] mx-auto grid grid-cols-12 gap-16 items-center">
+<div class="col-span-5">
+<span class="font-label-caps text-label-caps text-primary tracking-widest mb-6 block">OUR STORY</span>
+<h2 class="font-display-lg text-display-lg text-primary mb-8">Crafting Quiet Luxury Since 1994</h2>
+<p class="font-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        At BoDu, we believe that luxury isn't about being loud; it's about the silent dialogue between material and maker. Every piece in our collection is selected for its soul, its story, and its ability to age gracefully within your home.
+                    </p>
+<p class="font-body-lg text-on-surface-variant mb-12 leading-relaxed">
+                        We collaborate with independent artisans who still believe in the beauty of a hand-planed edge and the texture of natural linen.
+                    </p>
+<button class="border-b-2 border-primary font-label-caps text-label-caps text-primary pb-2 hover:border-outline hover:text-outline transition-all">READ OUR CRAFT MANIFESTO</button>
+</div>
+<div class="col-span-7 relative">
+<div class="relative aspect-[4/5] rounded-2xl overflow-hidden quiet-luxury-shadow">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a master woodworker's hands carefully sanding the curved arm of a designer lounge chair. Fine sawdust hangs in the air, caught by a warm beam of afternoon sunlight streaming into a dusty, traditional workshop. The image captures the authentic spirit of craftsmanship and attention to detail inherent in the BoDu brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdpFOqbWjFJMR-peeuDAbvJML7d6ZFoUGi9iw8pyTp8jmSK8pWRTeR1gFHKaMqv59ss9bIrPtqjIXqYtb9tI923JCKUsM-k2B7PrT2e_3JR8CUSxLMSyoRy7O-xBufxsDPLNpYR2CVkh40pcbTQ7cn3Fe-SiEpdZi4JnhVa9zD8AbnzMaZkxtFBBaUccTSwxbrfYmvzSykDuy_y2tc9cyfjLUFRwJDvO53ECQ4R91Ffg2mr5zID33YcIBcC6kt_MJzhLDyl6ErkaA"/>
+</div>
+<!-- Overlapping Glass Card -->
+<div class="absolute -bottom-10 -left-20 bg-background/60 backdrop-blur-xl p-8 rounded-xl quiet-luxury-shadow border border-white/20 max-w-sm hidden lg:block">
+<h4 class="font-title-lg text-title-lg text-primary mb-2">Artisan Philosophy</h4>
+<p class="font-body-md text-on-surface-variant">"The beauty of the object lies in the intention behind its creation." — Marcus Bo, Founder</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Shop the Look Hotspots -->
+<section class="mt-section-gap px-container-padding-desktop max-w-[1440px] mx-auto mb-section-gap">
+<div class="relative rounded-3xl overflow-hidden h-[700px] group">
+<img class="w-full h-full object-cover" data-alt="A masterfully styled bedroom suite characterized by a muted palette of sage, charcoal, and warm whites. A low-profile platform bed with crisp linen sheets serves as the focal point. The lighting is moody and intimate, with a single architecturally significant lamp casting a soft glow. The space embodies the 'Quiet Luxury' philosophy through a perfect balance of texture, light, and minimal ornamentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAShuUzzSkJHFHFss7AGrqu5kI32ebZLUaKO76uyo9mx6zTyDM9djlfq-lX6YIriOorLli8HntAZk3RLHoVYYTFkwq11OoOOeliiLuYYhACxFmfJ1VMm5J2eh9FtndXF8hYUUe-mqz-7jj4Hs9CKKOzXdoKy664_C9d-llCJHj1WFE2bP9d82DNii7HspGZz2QsGuEIGca5yC3MxrEHWXjM-jPRJVIuUHaT5ajFKQcfUXBr0Rec_AbWuZPXVnHl-SqigfDuBFUKQBU"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<!-- Hotspots -->
+<div class="absolute top-[40%] left-[30%] group/hotspot">
+<div class="w-8 h-8 rounded-full border-2 border-white/50 flex items-center justify-center animate-pulse cursor-pointer bg-white/20 backdrop-blur-sm">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+<div class="absolute top-10 left-0 bg-background quiet-luxury-shadow p-4 rounded-lg opacity-0 translate-y-2 group-hover/hotspot:opacity-100 group-hover/hotspot:translate-y-0 transition-all w-48 z-10">
+<p class="font-label-caps text-[10px] text-outline mb-1">LINEN COLLECTION</p>
+<h5 class="font-title-lg text-sm text-primary mb-2">Heritage Cotton Sheets</h5>
+<p class="text-primary font-bold text-sm">$280</p>
+</div>
+</div>
+<div class="absolute top-[60%] right-[35%] group/hotspot">
+<div class="w-8 h-8 rounded-full border-2 border-white/50 flex items-center justify-center animate-pulse cursor-pointer bg-white/20 backdrop-blur-sm">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+<div class="absolute top-10 right-0 bg-background quiet-luxury-shadow p-4 rounded-lg opacity-0 translate-y-2 group-hover/hotspot:opacity-100 group-hover/hotspot:translate-y-0 transition-all w-48 z-10">
+<p class="font-label-caps text-[10px] text-outline mb-1">LIGHTING</p>
+<h5 class="font-title-lg text-sm text-primary mb-2">Onyx Table Lamp</h5>
+<p class="text-primary font-bold text-sm">$450</p>
+</div>
+</div>
+<div class="absolute bottom-16 left-16 text-white">
+<h3 class="font-display-lg text-headline-md mb-4">Shop the Bedroom</h3>
+<button class="bg-white text-primary px-6 py-3 rounded-lg font-label-caps text-label-caps hover:bg-surface-container transition-colors">VIEW ALL PIECES</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary text-on-primary-container py-20 px-container-padding-desktop">
+<div class="max-w-[1440px] mx-auto grid grid-cols-12 gap-16">
+<div class="col-span-4">
+<h2 class="font-display-lg text-display-lg text-primary-fixed mb-8">BoDu</h2>
+<p class="font-body-lg text-on-primary-container max-w-sm mb-8 opacity-80">
+                    Curating refined interiors for the discerning few. We specialize in timeless furniture that speaks softly and lasts forever.
+                </p>
+<div class="flex space-x-6">
+<a class="text-on-primary-container hover:text-white transition-colors" href="#">Instagram</a>
+<a class="text-on-primary-container hover:text-white transition-colors" href="#">Pinterest</a>
+<a class="text-on-primary-container hover:text-white transition-colors" href="#">Journal</a>
+</div>
+</div>
+<div class="col-span-2">
+<h4 class="font-label-caps text-label-caps text-primary-fixed mb-6">COLLECTIONS</h4>
+<ul class="space-y-4 font-body-md opacity-70">
+<li><a class="hover:opacity-100 transition-opacity" href="#">Living Room</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Dining Room</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Bedroom</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Home Office</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Lighting</a></li>
+</ul>
+</div>
+<div class="col-span-2">
+<h4 class="font-label-caps text-label-caps text-primary-fixed mb-6">SERVICES</h4>
+<ul class="space-y-4 font-body-md opacity-70">
+<li><a class="hover:opacity-100 transition-opacity" href="#">Interior Design</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Trade Program</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">Virtual Styling</a></li>
+<li><a class="hover:opacity-100 transition-opacity" href="#">White Glove Delivery</a></li>
+</ul>
+</div>
+<div class="col-span-4">
+<h4 class="font-label-caps text-label-caps text-primary-fixed mb-6">JOIN THE INNER CIRCLE</h4>
+<p class="font-body-md text-on-primary-container mb-6 opacity-70">Receive exclusive early access to new collections and design insights.</p>
+<form class="flex border-b border-on-primary-container/30 pb-2">
+<input class="bg-transparent border-none focus:ring-0 placeholder:text-on-primary-container/40 flex-grow font-body-md" placeholder="Email Address" type="email"/>
+<button class="material-symbols-outlined text-primary-fixed" data-icon="arrow_forward" type="submit">arrow_forward</button>
+</form>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto mt-20 pt-8 border-t border-on-primary-container/10 flex justify-between font-label-caps text-[10px] opacity-40 uppercase tracking-widest">
+<p>© 2024 BODU DESIGN HOUSE. ALL RIGHTS RESERVED.</p>
+<div class="flex space-x-8">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+<a href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll header effect
+        let lastScroll = 0;
+        const nav = document.getElementById('main-nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                nav.classList.add('py-2', 'bg-background/95', 'backdrop-blur-md', 'quiet-luxury-shadow');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2', 'bg-background/95', 'backdrop-blur-md', 'quiet-luxury-shadow');
+                nav.classList.add('py-4');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Add subtle parallax to hero
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const heroImage = document.querySelector('section img');
+            if(heroImage) {
+                heroImage.style.transform = `translateY(${scroll * 0.1}px) scale(${1 + scroll * 0.0001})`;
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>BoDu | Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#171818",
+                "surface-dim": "#dbdad9",
+                "surface-container-low": "#f4f3f3",
+                "on-background": "#1b1c1c",
+                "on-tertiary-container": "#939490",
+                "error": "#ba1a1a",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#f2f0f0",
+                "primary-fixed-dim": "#c8c6c5",
+                "inverse-surface": "#2f3031",
+                "surface-container-high": "#e9e8e8",
+                "on-secondary-container": "#745c00",
+                "on-surface": "#1b1c1c",
+                "primary-fixed": "#e4e2e1",
+                "background": "#faf9f9",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#faf9f9",
+                "inverse-primary": "#c8c6c5",
+                "tertiary": "#161816",
+                "surface": "#faf9f9",
+                "outline-variant": "#c4c7c7",
+                "on-tertiary-fixed-variant": "#454744",
+                "on-error": "#ffffff",
+                "tertiary-container": "#2b2d2a",
+                "tertiary-fixed-dim": "#c6c7c2",
+                "on-primary-container": "#949393",
+                "on-surface-variant": "#444748",
+                "surface-variant": "#e3e2e2",
+                "primary-container": "#2c2c2c",
+                "secondary-fixed": "#ffe088",
+                "secondary-fixed-dim": "#e9c349",
+                "secondary-container": "#fed65b",
+                "surface-container-highest": "#e3e2e2",
+                "on-primary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed": "#241a00",
+                "surface-container": "#efeded",
+                "outline": "#747878",
+                "on-secondary-fixed-variant": "#574500",
+                "on-tertiary-fixed": "#1a1c19",
+                "on-primary-fixed-variant": "#474747",
+                "error-container": "#ffdad6",
+                "tertiary-fixed": "#e3e3de",
+                "secondary": "#735c00",
+                "surface-tint": "#5f5e5e",
+                "on-error-container": "#93000a",
+                "on-primary-fixed": "#1b1c1c"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "container-padding-desktop": "64px",
+                "unit": "8px",
+                "gutter": "16px",
+                "container-padding-mobile": "20px",
+                "section-gap": "48px"
+            },
+            "fontFamily": {
+                "body-md": ["Manrope"],
+                "label-caps": ["Manrope"],
+                "title-lg": ["Manrope"],
+                "display-lg": ["Libre Caslon Text"],
+                "display-lg-mobile": ["Libre Caslon Text"],
+                "headline-sm": ["Libre Caslon Text"],
+                "headline-md": ["Libre Caslon Text"],
+                "body-lg": ["Manrope"]
+            },
+            "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .soft-depth-shadow {
+            box-shadow: 0 16px 48px rgba(44, 44, 44, 0.05);
+        }
+        .form-transition {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .glass-panel {
+            background: rgba(250, 249, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top AppBar (Identity only for Auth) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-6 md:px-container-padding-desktop bg-transparent">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">BoDu</div>
+<div class="hidden md:flex items-center gap-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Curated Living</span>
+</div>
+</header>
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Visual Side (Hidden on Mobile, Heroic on Desktop) -->
+<section class="hidden md:flex md:w-1/2 h-screen sticky top-0 overflow-hidden bg-surface-container">
+<div class="relative w-full h-full">
+<img class="absolute inset-0 w-full h-full object-cover grayscale-[20%] contrast-[1.05]" data-alt="A high-end minimalist living room featuring a sculptural black lounge chair and a low-profile oak coffee table. The space is bathed in soft, natural morning light coming through large floor-to-ceiling windows, highlighting the textures of the cream-colored plaster walls. The atmosphere is tranquil and sophisticated, embodying quiet luxury with a palette of warm beiges, charcoal accents, and natural wood tones. Professional architectural photography with a clean, airy composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7fzdaK6TmjUrxuA_yqPgeEDIrTC1ah3O8uM5ROntKdduMs79jmV_v0cVpT-krUApvrNzeaeE_3YcNDPdlX0uiNiRtbS1fNsiIg9MGYVCCS7Fi7F4tuPzNjb6hIQXVgWWB4W3Tjl-6SiuHQUX-qbPjeGrMRkoQfup5KmzSkfMdMy67cvbS0KoQrlKToIg5-dKuA2h7MbZABBsF3h68i3-BqyuqXpWFBPYyHnthkabKbFhWIyGleWLeecigRirn6WZecqscHNhTFA"/>
+<div class="absolute inset-0 bg-primary/5"></div>
+<div class="absolute bottom-12 left-12 max-w-sm">
+<h1 class="font-headline-md text-headline-md text-primary mb-4 italic">Quiet luxury for the intentional home.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Join a community of connoisseurs who value craftsmanship over ornamentation.</p>
+</div>
+</div>
+</section>
+<!-- Form Side -->
+<section class="flex-1 flex flex-col justify-center items-center px-container-padding-mobile py-24 md:px-12 lg:px-24">
+<div class="w-full max-w-md">
+<!-- Toggle Container -->
+<div class="flex justify-center mb-12">
+<div class="bg-surface-container p-1 rounded-full flex relative w-64 h-12">
+<button class="flex-1 relative z-10 font-label-caps text-label-caps text-primary transition-colors duration-300" id="toggle-signin" onclick="showForm('signin')">SIGN IN</button>
+<button class="flex-1 relative z-10 font-label-caps text-label-caps text-on-surface-variant transition-colors duration-300" id="toggle-signup" onclick="showForm('signup')">SIGN UP</button>
+<div class="absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full shadow-sm transition-transform duration-300 ease-out translate-x-0" id="toggle-bg"></div>
+</div>
+</div>
+<!-- Sign In Form -->
+<div class="form-transition opacity-100 transform translate-y-0" id="signin-form">
+<header class="mb-10 text-center md:text-left">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Welcome Back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please enter your credentials to access your collection.</p>
+</header>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signin-email">EMAIL ADDRESS</label>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signin-email" placeholder="name@curated.com" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signin-password">PASSWORD</label>
+<a class="text-[11px] font-label-caps text-primary underline underline-offset-4 hover:opacity-70 transition-opacity" href="#">FORGOT?</a>
+</div>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signin-password" placeholder="••••••••" type="password"/>
+</div>
+<div class="pt-4">
+<button class="w-full h-14 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest rounded-xl hover:opacity-90 active:scale-[0.98] transition-all soft-depth-shadow uppercase">
+                                Enter Workspace
+                            </button>
+</div>
+</form>
+<div class="mt-12">
+<div class="relative flex items-center mb-8">
+<div class="flex-grow border-t border-surface-variant"></div>
+<span class="flex-shrink mx-4 font-label-caps text-[10px] text-on-tertiary-container uppercase">Social Gateway</span>
+<div class="flex-grow border-t border-surface-variant"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center h-12 border border-surface-variant rounded-xl hover:bg-surface-container-lowest transition-colors">
+<span class="material-symbols-outlined mr-2 text-[20px]">google</span>
+<span class="font-label-caps text-[11px]">GOOGLE</span>
+</button>
+<button class="flex items-center justify-center h-12 border border-surface-variant rounded-xl hover:bg-surface-container-lowest transition-colors">
+<span class="material-symbols-outlined mr-2 text-[20px]">ios</span>
+<span class="font-label-caps text-[11px]">APPLE</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sign Up Form (Hidden Initially) -->
+<div class="form-transition opacity-0 transform translate-y-4 hidden" id="signup-form">
+<header class="mb-10 text-center md:text-left">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-2">Create Account</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Begin your journey towards a more curated aesthetic lifestyle.</p>
+</header>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signup-first">FIRST NAME</label>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signup-first" placeholder="Jane" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signup-last">LAST NAME</label>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signup-last" placeholder="Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signup-email">EMAIL ADDRESS</label>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signup-email" placeholder="hello@aesthetic.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="signup-password">CREATE PASSWORD</label>
+<input class="w-full h-14 px-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary transition-all text-body-md" id="signup-password" placeholder="Min. 8 characters" type="password"/>
+</div>
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 rounded bg-surface-container-low border-none text-primary focus:ring-primary" id="terms" type="checkbox"/>
+<label class="text-[12px] text-on-surface-variant leading-relaxed" for="terms">
+                                I agree to the <a class="text-primary underline" href="#">Terms of Service</a> and <a class="text-primary underline" href="#">Privacy Policy</a>.
+                            </label>
+</div>
+<div class="pt-2">
+<button class="w-full h-14 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest rounded-xl hover:opacity-90 active:scale-[0.98] transition-all soft-depth-shadow uppercase">
+                                Create My Account
+                            </button>
+</div>
+</form>
+</div>
+<!-- Footer Text -->
+<footer class="mt-16 text-center">
+<p class="font-body-md text-[12px] text-on-tertiary-container italic">© 2024 BoDu Atelier. All Rights Reserved.</p>
+</footer>
+</div>
+</section>
+</main>
+<script>
+        function showForm(type) {
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            const toggleBg = document.getElementById('toggle-bg');
+            const btnSignin = document.getElementById('toggle-signin');
+            const btnSignup = document.getElementById('toggle-signup');
+
+            if (type === 'signup') {
+                // UI Toggle
+                toggleBg.style.transform = 'translateX(100%)';
+                btnSignin.classList.replace('text-primary', 'text-on-surface-variant');
+                btnSignup.classList.replace('text-on-surface-variant', 'text-primary');
+
+                // Form Transition
+                signinForm.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    signinForm.classList.add('hidden');
+                    signupForm.classList.remove('hidden');
+                    setTimeout(() => {
+                        signupForm.classList.remove('opacity-0', 'translate-y-4');
+                        signupForm.classList.add('opacity-100', 'translate-y-0');
+                    }, 50);
+                }, 400);
+
+            } else {
+                // UI Toggle
+                toggleBg.style.transform = 'translateX(0)';
+                btnSignup.classList.replace('text-primary', 'text-on-surface-variant');
+                btnSignin.classList.replace('text-on-surface-variant', 'text-primary');
+
+                // Form Transition
+                signupForm.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    signupForm.classList.add('hidden');
+                    signinForm.classList.remove('hidden');
+                    setTimeout(() => {
+                        signinForm.classList.remove('opacity-0', 'translate-y-4');
+                        signinForm.classList.add('opacity-100', 'translate-y-0');
+                    }, 50);
+                }, 400);
+            }
+        }
+
+        // Atmosphere Effect: Subtle parallax on the image
+        document.addEventListener('mousemove', (e) => {
+            const img = document.querySelector('img');
+            if (!img) return;
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+            img.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body></html>

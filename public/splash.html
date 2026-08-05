@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#171818",
+                        "surface-dim": "#dbdad9",
+                        "surface-container-low": "#f4f3f3",
+                        "on-background": "#1b1c1c",
+                        "on-tertiary-container": "#939490",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f0",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-surface": "#2f3031",
+                        "surface-container-high": "#e9e8e8",
+                        "on-secondary-container": "#745c00",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed": "#e4e2e1",
+                        "background": "#faf9f9",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "tertiary": "#161816",
+                        "surface": "#faf9f9",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary-fixed-variant": "#454744",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#2b2d2a",
+                        "tertiary-fixed-dim": "#c6c7c2",
+                        "on-primary-container": "#949393",
+                        "on-surface-variant": "#444748",
+                        "surface-variant": "#e3e2e2",
+                        "primary-container": "#2c2c2c",
+                        "secondary-fixed": "#ffe088",
+                        "secondary-fixed-dim": "#e9c349",
+                        "secondary-container": "#fed65b",
+                        "surface-container-highest": "#e3e2e2",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container": "#efeded",
+                        "outline": "#747878",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-tertiary-fixed": "#1a1c19",
+                        "on-primary-fixed-variant": "#474747",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e3e3de",
+                        "secondary": "#735c00",
+                        "surface-tint": "#5f5e5e",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "container-padding-mobile": "20px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "title-lg": ["Manrope"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "display-lg-mobile": ["Libre Caslon Text"],
+                        "headline-sm": ["Libre Caslon Text"],
+                        "headline-md": ["Libre Caslon Text"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes chair-lift {
+            0% { transform: translateY(20px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-10px) rotate(-2deg); opacity: 1; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        }
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes bar-grow {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes letter-reveal {
+            0% { opacity: 0; filter: blur(10px); transform: scale(0.9); }
+            100% { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+        .animate-chair { animation: chair-lift 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-float { animation: subtle-float 3s ease-in-out infinite; }
+        .animate-letter { animation: letter-reveal 1s ease-out forwards; }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Splash Canvas -->
+<main class="relative h-screen w-full flex flex-col items-center justify-center px-container-padding-mobile">
+<!-- Abstract Furniture Graphic (The "B" and "D" silhouette inspiration) -->
+<div class="relative mb-section-gap flex items-end justify-center gap-gutter">
+<!-- Representing a minimalist lounge chair -->
+<div class="w-16 h-24 bg-primary rounded-t-full rounded-bl-xl animate-chair stagger-1 shadow-2xl flex items-center justify-center overflow-hidden">
+<div class="w-12 h-12 border-2 border-surface-container rounded-full opacity-20"></div>
+</div>
+<!-- Representing a sculptural floor lamp or table -->
+<div class="w-10 h-32 bg-surface-dim rounded-full animate-chair stagger-2 shadow-lg"></div>
+<!-- Representing a soft ottoman -->
+<div class="w-20 h-12 bg-primary-fixed-dim rounded-xl animate-chair stagger-3 shadow-md"></div>
+</div>
+<!-- Brand Name Reveal -->
+<div class="flex items-baseline space-x-1 mb-8 overflow-hidden">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">
+<span class="inline-block animate-letter stagger-1">B</span>
+<span class="inline-block animate-letter stagger-2">o</span>
+<span class="inline-block animate-letter stagger-3">D</span>
+<span class="inline-block animate-letter stagger-4">u</span>
+</h1>
+</div>
+<!-- Narrative Tagline -->
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest opacity-0 animate-letter stagger-4 mb-12">
+            Curated Living . Quiet Luxury
+        </p>
+<!-- Minimal Loading Indicator -->
+<div class="w-48 h-[2px] bg-surface-container rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="animation: bar-grow 2.5s ease-in-out forwards;"></div>
+</div>
+<!-- Subtle Textual Hint -->
+<span class="mt-4 font-body-md text-on-tertiary-container italic opacity-60">Preparing your space...</span>
+</main>
+<!-- Background Atmospheric Decor -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<!-- Soft tonal layer for depth -->
+<div class="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] bg-surface-container-low rounded-full blur-[120px] opacity-50"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-[40%] h-[40%] bg-surface-dim rounded-full blur-[100px] opacity-30"></div>
+<!-- Subtle grid or texture pattern can go here if needed, but keeping it "Quiet Luxury" with pure tones -->
+</div>
+<!-- Script for automatic transition simulation -->
+<script>
+        // Micro-interaction: Mouse parallax on the central furniture icons
+        document.addEventListener('mousemove', (e) => {
+            const icons = document.querySelectorAll('.animate-chair');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            icons.forEach((icon, index) => {
+                const depth = (index + 1) * 0.5;
+                icon.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+            });
+        });
+
+        // Redirect or transition simulation after 3 seconds
+        setTimeout(() => {
+            document.body.style.transition = 'opacity 1s ease-in-out';
+            document.body.style.opacity = '0';
+            // In a real app: window.location.href = '/home';
+        }, 3500);
+    </script>
+</body></html>

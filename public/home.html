@@ -1,0 +1,311 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>BoDu | Premium Living</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c4c7c7",
+                    "on-surface": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-variant": "#e3e2e2",
+                    "surface-container-low": "#f4f3f3",
+                    "primary-fixed": "#e4e2e1",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2c2c2c",
+                    "surface": "#faf9f9",
+                    "secondary-fixed": "#ffe088",
+                    "on-primary-container": "#949393",
+                    "inverse-surface": "#2f3031",
+                    "secondary": "#735c00",
+                    "on-error": "#ffffff",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-primary-fixed": "#1b1c1c",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#161816",
+                    "primary": "#171818",
+                    "surface-bright": "#faf9f9",
+                    "outline": "#747878",
+                    "on-tertiary-fixed": "#1a1c19",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-dim": "#dbdad9",
+                    "on-secondary-container": "#745c00",
+                    "inverse-primary": "#c8c6c5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e9e8e8",
+                    "tertiary-fixed-dim": "#c6c7c2",
+                    "on-tertiary-fixed-variant": "#454744",
+                    "background": "#faf9f9",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-container": "#939490",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#2b2d2a",
+                    "surface-container": "#efeded",
+                    "on-secondary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#e9c349",
+                    "tertiary-fixed": "#e3e3de",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-highest": "#e3e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "48px",
+                    "container-padding-mobile": "20px",
+                    "container-padding-desktop": "64px",
+                    "unit": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Libre Caslon Text"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "headline-sm": ["Libre Caslon Text"],
+                    "label-caps": ["Manrope"],
+                    "title-lg": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "headline-md": ["Libre Caslon Text"],
+                    "body-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(27, 28, 28, 0) 0%, rgba(27, 28, 28, 0.4) 100%);
+        }
+
+        .soft-elevation {
+            box-shadow: 0 4px 16px rgba(44, 44, 44, 0.05);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased mb-24 overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 md:px-container-padding-desktop bg-background shadow-sm opacity-95">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-surface-variant">
+<img alt="User" data-alt="A sophisticated close-up portrait of a creative professional woman in a sun-drenched, minimalist studio. She is wearing a high-quality charcoal linen shirt, reflecting the Quiet Luxury brand aesthetic. The lighting is soft and natural, emphasizing a calm, professional reliability with warm neutral tones in the background. The overall composition is elegant and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3zEjeAHNPtbNoeD2yq97EdHvmKHcunL9vPPcbOCV1SOXIMffJ4DdAeNmd0ts0ZQyegXRCVEkKGWjxg7-tPycWPPu5eZayCktowPoGR8N-qSxIGMCcZWg2_9zY_a8_l-V7Gjv1GrCMRwO41kfP1MO9Mre_ZS2mWRxsEeEA0OwxOemoJ2tGYChmItxgw49rPuFmpFJbtRgIXp6PKkzonMqUXCjsLUf1GxH-FD0CFFHBM8l8cA7t7GaBvUMyKtQaY6rTq_RP68SZg68">
+</div>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-primary tracking-tight">BoDu</h1>
+<button class="relative p-2 rounded-full hover:bg-surface-container transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+</header>
+<main class="mt-20 px-container-padding-mobile md:px-container-padding-desktop max-w-[1280px] mx-auto">
+<!-- Search Bar -->
+<section class="mt-8 mb-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border-none rounded-xl focus:ring-1 focus:ring-primary-container text-body-lg placeholder:text-on-surface-variant/50 transition-all" placeholder="Search furniture..." type="text">
+</div>
+</section>
+<!-- Category Selector -->
+<section class="mb-section-gap overflow-x-auto hide-scrollbar -mx-container-padding-mobile px-container-padding-mobile flex gap-4 py-2">
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-primary text-on-primary shadow-sm whitespace-nowrap transition-all">
+<span class="material-symbols-outlined text-[20px]">chair</span>
+<span class="font-label-caps text-label-caps">Sofa</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-caps text-label-caps">Lamp</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">table_bar</span>
+<span class="font-label-caps text-label-caps">Table</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">cabin</span>
+<span class="font-label-caps text-label-caps">Cabinet</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-variant transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px]">chair_alt</span>
+<span class="font-label-caps text-label-caps">Chair</span>
+</button>
+</section>
+<!-- Featured Section -->
+<section class="mb-section-gap">
+<div class="relative w-full aspect-[4/5] md:aspect-[21/9] rounded-2xl overflow-hidden soft-elevation group">
+<img alt="Featured Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene and expansive minimalist living room interior featuring a curved velvet sofa in a soft oatmeal tone. The room is flooded with warm afternoon sunlight filtering through sheer linen curtains, casting gentle shadows. The architectural space uses high-end materials like light oak wood and polished concrete. The atmosphere is one of quiet luxury, professional curation, and sophisticated warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMblyHEd06brhc60ztYYPzt_nUGJrOdK7AzuM0RgTaQP_seZ2yMv_Euli8rp9Tyk_ySfm-HPjS0luB18jL7CmfBxcRvE7EfMMn5Lp_0llwZhovCWXVPBuAZhFi2GhvRaocDcLBXIG1l1dWWxjk0PDqSmdsxeq_s4Q2NbgRVTMsYn_djiCU8rh8XSLGbg5pXVa70IJj3d9bLZSbgXx2L5Kp3QM5-eIFj4ykD9DJ4Wa_C0XJMsLovBG-9xYjTnpDqXFPRPLPJ2Gb7w">
+<div class="absolute inset-0 hero-gradient flex flex-col justify-end p-8 md:p-12">
+<span class="font-label-caps text-label-caps text-white mb-2 tracking-[0.2em] opacity-90 uppercase">Featured Collection</span>
+<h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-white mb-6 max-w-lg leading-tight">Elevated Living for the Modern Artisan</h2>
+<button class="w-fit bg-white text-primary px-8 py-3.5 rounded-full font-label-caps text-label-caps hover:bg-primary-fixed transition-colors">
+                        Explore Now
+                    </button>
+</div>
+<!-- Hotspots -->
+<div class="absolute top-1/2 left-1/3 w-6 h-6 flex items-center justify-center cursor-pointer">
+<span class="absolute w-full h-full bg-white rounded-full animate-ping opacity-75"></span>
+<span class="w-2.5 h-2.5 bg-white rounded-full glass-pill border border-white/50"></span>
+</div>
+</div>
+</section>
+<!-- Curated Collection Grid -->
+<section class="mb-section-gap">
+<div class="flex justify-between items-end mb-8">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest block mb-2">New Arrivals</span>
+<h3 class="font-headline-sm text-headline-sm-mobile md:text-headline-sm">The Curated Selection</h3>
+</div>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary/20 pb-1 hover:border-primary transition-all" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter md:gap-8">
+<!-- Product 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden mb-4">
+<img alt="Scandi Chair" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist Scandinavian wooden chair with elegant curves, positioned in a brightly lit architectural studio. The lighting is soft and neutral, highlighting the natural wood grain and high-end craftsmanship. The background is a clean white wall with soft ambient shadows. The overall image evokes a sense of calm sophistication and modern warmth consistent with the Quiet Luxury brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjUR_hXJuofHigNNPA5Ye1KMqAs2qCEzsjp61XkhIBTRFi3hWQbA0wCm62THGBKbY7dai_ktVLEoBO-YC46o503lwayfo-ovrFs-ePiFPSsMsjN4UIjfB5PpeVIGAvbcyY_ahPuY7Co0W3wC70GzJQTgtDWGuMls1HQc1BPpZCZsFjX7lz8bvu0M5D4fWyxcX99zf88tu6HtKnurQQcm2GO6Kre-QaGYONVATYBoelAQR46DXrpN52aZeZU0Uq4VK-rfUpIAWTbcA">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-pill flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<h4 class="font-title-lg text-[16px] mb-1">Møller Dining Chair</h4>
+<p class="font-body-md text-on-surface-variant">‱25,450.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden mb-4">
+<img alt="Lumiere Lamp" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A premium architectural floor lamp with a slender matte black stem and a soft frosted glass globe. The lamp is placed next to a textured beige wall in a luxury home setting. The lighting is moody and warm, creating a high-end, curated feel. The design is minimal and intentional, focusing on material quality and quiet elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV9CtqIA-u9kSdnL3ZyLyfOmYXgJN7KjYlkyotAWHWk8O_HrVY_4HyJml3gqOzbm7uZQlh-fNvSjDbds5NZ4irzHZNHl2s48dUWDtUXy0tIP15AVWIXmolsNOgzk8w3yewKPtrNhvXJDm_PzrcNH0ZrDfAXtKHYrmnKheyZh8Ii8yErDVOlqPRHAPE-PUFJBERUzZF7GdvcPgQaondb53uCEtBzf0jIeu0rLLJSVqsZkNms0m0QHDsmyk7maXwdA3xmipp2Gj2fic">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-pill flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<h4 class="font-title-lg text-[16px] mb-1">Orbital Floor Lamp</h4>
+<p class="font-body-md text-on-surface-variant">‱18,100.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden mb-4">
+<img alt="Oak Table" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A low-profile white oak coffee table with a minimalist rectangular top and thick, rounded legs. The table is styled with a single ceramic vase and a linen book in a high-end, contemporary living room. The scene is bright and airy with soft focus on a neutral background. The aesthetic is clean, sophisticated, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9MfDL7VwCb7BoXQTbUzXC9qbTEF_CaJYw3AB84BjxaN5_Fy1rTrfAyZi_UBGACt7H3evdZ7TP0wgKnrc5IX-lUrYLV8arbapYbaos7W-EpYUzmMK4aAi5qTG1x5MozE-2sQO-AXhnYTSt2d_VrFWEW23LqL5yJzuvXXNDU1S6OjEWa8Th4q0khRCAswNx0xpKVQDDEtTCSkMahPSXRQZxQqKlQzPhZjnEOPfKkuHTBycGLlwoDlTuiKZtdKbGEjxyQSfiX61K_zI">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-pill flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<h4 class="font-title-lg text-[16px] mb-1">Linear Coffee Table</h4>
+<p class="font-body-md text-on-surface-variant">‱50,350.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden mb-4">
+<img alt="Velvet Pouf" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A luxurious round ottoman upholstered in a deep charcoal velvet fabric, featuring a subtle brass base. The lighting is dramatic yet soft, highlighting the rich texture of the velvet. The piece is set in a minimalist room with warm gray walls. The mood is high-end, tactile, and professional, reflecting the Quiet Luxury design philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFIZBkw3GmoCC7E7MW1Gk9UwTIsHATgFEpK4P6VbQep3kqer_NzZxV4LZpNs2uyKVQ0uEd9ddew-sAMowDeWXWnDBpjZn-w6tkyscfHu0JfnPiiuu9Kev5vxdypKXoZV4skb6s59CxB2Azc8rKqrLNQafwZD9MGBrm0XBuetPKVKKUM9DL_wutgqh97Wduelb-XvM3RHeOZSHWhYuHHfbp5pPvLRJk_m7pqPzxVrghsMFYCEDY5U7DyAfE8-zTcUBnHoWIA-NA89A">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-pill flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<h4 class="font-title-lg text-[16px] mb-1">Velvet Pivot Ottoman</h4>
+<p class="font-body-md text-on-surface-variant">‱15,800.00</p>
+</div>
+</div>
+</section>
+<!-- Newsletter / Community Section -->
+<section class="mb-section-gap py-16 bg-surface-container-lowest rounded-3xl text-center px-6">
+<h3 class="font-headline-sm mb-4">Join the BoDu Community</h3>
+<p class="text-on-surface-variant max-w-md mx-auto mb-8 font-body-lg">Receive curated inspiration and early access to our limited-run seasonal collections.</p>
+<div class="flex flex-col md:flex-row gap-3 max-w-md mx-auto">
+<input class="flex-grow h-12 px-4 rounded-xl bg-surface-container-low border-none focus:ring-1 focus:ring-primary" placeholder="email@address.com" type="email">
+<button class="h-12 px-8 bg-primary text-on-primary rounded-xl font-label-caps text-label-caps hover:bg-primary-container transition-all">Join Us</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t border-surface-variant dark:border-tertiary-container bg-background/80 backdrop-blur-md shadow-[0_-4px_16px_rgba(44,44,44,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-caps text-label-caps mt-1">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-caps text-label-caps mt-1">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.classList.contains('material-symbols-outlined') || this.querySelector('.material-symbols-outlined')) {
+                    this.style.transition = 'transform 0.1s ease';
+                    this.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 100);
+                }
+            });
+        });
+
+        // Sticky header background shift on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.style.backgroundColor = 'rgba(250, 249, 249, 0.98)';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.backgroundColor = 'rgba(250, 249, 249, 0.95)';
+            }
+        });
+
+        // Parallax effect on Hero
+        window.addEventListener('scroll', () => {
+            const heroImg = document.querySelector('.hero-gradient img');
+            if (heroImg) {
+                let offset = window.pageYOffset;
+                heroImg.style.transform = `translateY(${offset * 0.1}px) scale(1.05)`;
+            }
+        });
+    </script>
+
+
+</body></html>
